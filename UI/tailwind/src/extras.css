@@ -56,3 +56,9 @@
               var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow, 0 0 #0000);
 }
 @source inline("b:{,hover:,focus:}shadow-inset-primary");
+
+@source inline("b:{max-w-md,@2xl:max-w-xl,@2xl:grid-cols-2,@2xl:w-auto,grid-cols-[1fr_auto_1fr],-left-3,-right-3,top-1/2,-translate-y-1/2,shadow-inner,border-t-2,border-dashed,opacity-25,font-mono,tracking-widest,font-extrabold,text-3xl,text-2xl,bg-gradient-to-br,from-primary,to-accent,bg-success,text-success-ink,text-primary,hover:shadow-md}");
+
+@source inline("b:{font-mono,tracking-widest,border-dashed,text-3xl,text-2xl,@xl:grid-cols-2,@xl:flex-row,@xl:justify-end,@xl:w-auto,@xl:p-6,@xl:px-6,@xl:py-8,@xl:mx-6,mx-4,bg-success,text-success-ink,hover:shadow-md}");
+
+@source inline("b:{divide-y,divide-line,bg-line,bg-success,bg-warning,text-success-ink,text-warning-ink,animate-pulse}");

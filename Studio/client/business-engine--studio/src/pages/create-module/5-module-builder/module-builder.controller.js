@@ -1016,7 +1016,6 @@ export class CreateModuleModuleBuilderController {
 
         this.workingMode = 'field-edit';
         this.$scope.$emit('onShowRightWidget', { controller: this });
-        this.$timeout(() => this.$scope.$broadcast('onEditField'), 500);
         this.fieldOptions = window[`${this.currentField.FieldType}Options`];
     }
 
@@ -1056,6 +1055,8 @@ export class CreateModuleModuleBuilderController {
 
             field.Id = id;
             defer.resolve(field);
+
+            //this.$timeout(() => this.$scope.$broadcast('onUpdatedField_' +  field.Id));
 
             this._disposeWorkingMode();
 

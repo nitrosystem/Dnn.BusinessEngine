@@ -150,7 +150,7 @@ class SelectServiceController {
     _populateServiceParams() {
         this.action.Params = this.action.Params ?? [];
         const service = this.services?.find(s => s.Id === this.action.ServiceId);
-        if (service) GlobalUtil.bindParams(this.action.Params, service.Params);
+        if (service) GlobalUtil.bindParams(this.action.Params ?? [], service.Params ?? []);
 
         this.action.Params.forEach((p) => p.isEdited = false);
     }

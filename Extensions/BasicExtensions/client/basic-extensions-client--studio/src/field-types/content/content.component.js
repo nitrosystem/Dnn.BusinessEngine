@@ -9,9 +9,18 @@ class ContentFieldController {
     $scope.$on('onBindFieldSettings_Content', (e, args) => {
       this.field.CustomSettings = sidebarSettingsTemplate;
     });
+
   }
 
-  $onInit() { }
+  $onInit() {
+    // this.$scope.$on(('onUpdatedField_' + this.field.Id), (e, args) => {
+    //   const panes = this.field.Settings.Content?.match(/data-pane="(\w+)"/gim);
+    //   for (const pane of panes) {
+    //     const element = document.querySelector('#contentFieldPanes_' + this.field.Id);
+    //     element.insertAdjacentHTML('beforeend', `<div data-pane="${pane}" data-pane-title="${pane}"></div>`);
+    //   }
+    // });
+  }
 }
 
 const ContentFieldComponent = {
