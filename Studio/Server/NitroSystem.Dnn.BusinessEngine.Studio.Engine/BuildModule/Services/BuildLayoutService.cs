@@ -56,26 +56,26 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Engine.BuildModule.Services
         private readonly string _bConditionPattern = @"<b-condition\b[^>]*\bcon\s*=\s*'([^']*)'[^>]*>([\s\S]*?)</b-condition>";
 
         private readonly string _fieldLayout =
-            @"<div [[IF:Field.HiddenConditions != null and Field.HiddenConditions != """":b-if='!([[HiddenConditions]])']] class=""[[Settings.CssClass]]"" [[IF:Field.CanHaveValue == true and Field.Settings.InvalidCssClass != null and Field.Settings.InvalidCssClass != """":b-class=""{'[[Settings.InvalidCssClass]]':[FIELD].isValidated and ([FIELD].requiredError or [FIELD].patternError)}""]]>
-                <b-condition con='Field.Settings.IsDisabledLayout == false and Field.Settings.IsHiddenFieldText == false and Field.FieldText != null'>
+            @"<div [[IF:Field.HiddenConditions != null && Field.HiddenConditions != """":b-if='!([[HiddenConditions]])']] class=""[[Settings.CssClass]]"" [[IF:Field.CanHaveValue == true && Field.Settings.InvalidCssClass != null && Field.Settings.InvalidCssClass != """":b-class=""{'[[Settings.InvalidCssClass]]':[FIELD].isValidated && ([FIELD].requiredError || [FIELD].patternError)}""]]>
+                <b-condition con='Field.Settings.IsDisabledLayout == false && Field.Settings.IsHiddenFieldText == false && Field.FieldText != null'>
                     <label class=""[[Settings.FieldTextCssClass]]"">[[FieldText]]</label>
                 </b-condition>
 
                 [FIELD-COMPONENT]
 
-                <b-condition con='Field.CanHaveValue == true and Field.IsRequired == true and Field.FieldValueProperty != null and Field.FieldValueProperty != """"'>
-                    <p b-show='[FIELD].isValidated and [FIELD].requiredError and 
-                        ([[FieldValueProperty]] === null or [[FieldValueProperty]] === undefined or [[FieldValueProperty]] === """")' 
+                <b-condition con='Field.CanHaveValue == true && Field.IsRequired == true && Field.FieldValueProperty != null && Field.FieldValueProperty != """"'>
+                    <p b-show='[FIELD].isValidated && [FIELD].requiredError && 
+                        ([[FieldValueProperty]] === null || [[FieldValueProperty]] === undefined || [[FieldValueProperty]] === """")' 
                         class=""[[Settings.RequiredMessageCssClass]]"" 
                         style=""display:none;"">
                         [[Settings.RequiredMessage]]
                     </p>
                 </b-condition>
 
-                <b-condition con='Field.CanHaveValue == true and Field.FieldValueProperty != null and Field.FieldValueProperty != """"
-                    and Field.Settings.EnableValidationPattern == true and Field.Settings.ValidationPattern != null and Field.Settings.ValidationPattern != """"'>
+                <b-condition con='Field.CanHaveValue == true && Field.FieldValueProperty != null && Field.FieldValueProperty != """"
+                    && Field.Settings.EnableValidationPattern == true && Field.Settings.ValidationPattern != null && Field.Settings.ValidationPattern != """"'>
 
-                    <p b-show=""[FIELD].isValidated and [[FieldValueProperty]] and ![FIELD].isValid and [FIELD].patternError"" 
+                    <p b-show=""[FIELD].isValidated && [[FieldValueProperty]] && ![FIELD].isValid && [FIELD].patternError"" 
                         class=""[[Settings.ValidationMessageCssClass]]"" 
                         style=""display:none;"">
                         [[Settings.ValidationMessage]]
@@ -330,13 +330,13 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Engine.BuildModule.Services
             if (field.Settings.TryGetValue("IsDisabledLayout", out var isDisabledLayout) && (bool)isDisabledLayout)
             {
                 if (!string.IsNullOrEmpty(field.HiddenConditions))
-                    template = template.Replace("[TOKENS]", @"[[IF:Field.HiddenConditions != null and Field.HiddenConditions != """":b-if='!([[HiddenConditions]])']] [TOKENS]");
+                    template = template.Replace("[TOKENS]", @"[[IF:Field.HiddenConditions != null && Field.HiddenConditions != """":b-if='!([[HiddenConditions]])']] [TOKENS]");
 
                 if (field.CanHaveValue && field.IsRequired && !string.IsNullOrEmpty(field.FieldValueProperty))
                     template += @"
-                            <b-condition con='Field.CanHaveValue == true and Field.IsRequired == true and Field.FieldValueProperty != null and Field.FieldValueProperty != """"'>
-                                <p b-show='[FIELD].isValidated and [FIELD].requiredError and 
-                                    ([[FieldValueProperty]] === null or [[FieldValueProperty]] === undefined or [[FieldValueProperty]] === """")' 
+                            <b-condition con='Field.CanHaveValue == true && Field.IsRequired == true && Field.FieldValueProperty != null && Field.FieldValueProperty != """"'>
+                                <p b-show='[FIELD].isValidated && [FIELD].requiredError && 
+                                    ([[FieldValueProperty]] === null || [[FieldValueProperty]] === undefined || [[FieldValueProperty]] === """")' 
                                     class=""[[Settings.RequiredMessageCssClass]]"" 
                                     style=""display:none;"">
                                     [[Settings.RequiredMessage]]
@@ -345,8 +345,8 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Engine.BuildModule.Services
 
                 if (field.CanHaveValue && field.Settings.TryGetValue("EnableValidationPattern", out var enableValidationPattern) && (bool)enableValidationPattern)
                     template += @"
-                            <b-condition con='Field.CanHaveValue == true and Field.Settings.EnableValidationPattern == true and Field.Settings.ValidationPattern != null and Field.Settings.ValidationPattern != """"'>
-                                <p b-show=""[FIELD].isValidated and ![FIELD].isValid and [FIELD].patternError"" 
+                            <b-condition con='Field.CanHaveValue == true && Field.Settings.EnableValidationPattern == true && Field.Settings.ValidationPattern != null && Field.Settings.ValidationPattern != """"'>
+                                <p b-show=""[FIELD].isValidated && ![FIELD].isValid && [FIELD].patternError"" 
                                     class=""[[Settings.ValidationMessageCssClass]]"" 
                                     style=""display:none;"">
                                     [[Settings.ValidationMessage]]
@@ -398,11 +398,11 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Engine.BuildModule.Services
             foreach (Match match in matches)
             {
                 var condition = match.Groups["Condition"].Value;
-                var conditionDsl = $@"
+                var conditionDsl = @"
                 if {condition}
-                begin
+                {
                     _IsTrue = true
-                end";
+                }".Replace("{condition}", condition);
 
                 var dic = new ConcurrentDictionary<string, object>();
                 dic.TryAdd("Field", field);
@@ -430,11 +430,11 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Engine.BuildModule.Services
             foreach (Match match in matches)
             {
                 var condition = match.Groups[1].Value;
-                var conditionDsl = $@"
+                var conditionDsl = @"
                 if {condition}
-                begin
+                {
                     _IsTrue = true
-                end";
+                }".Replace("{condition}", condition);
 
                 var dic = new ConcurrentDictionary<string, object>();
                 dic.TryAdd("Field", field);

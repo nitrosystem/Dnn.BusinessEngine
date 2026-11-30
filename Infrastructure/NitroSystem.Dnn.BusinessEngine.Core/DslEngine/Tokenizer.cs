@@ -1,8 +1,9 @@
-using System;
-using System.Text;
-using System.Collections.Generic;
+using Newtonsoft.Json.Linq;
 using NitroSystem.Dnn.BusinessEngine.Core.DslEngine.Enums;
 using NitroSystem.Dnn.BusinessEngine.Core.DslEngine.Models;
+using System;
+using System.Collections.Generic;
+using System.Text;
 
 namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
 {
@@ -48,59 +49,39 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
 
                 if (char.IsLetter(c) || c == '_')
                 {
-                    yield return Emit(ReadIdentifier());
+                    yield return ReadIdentifier();
                     continue;
                 }
 
                 if (char.IsDigit(c))
                 {
-                    yield return Emit(ReadNumber());
+                    yield return ReadNumber();
                     continue;
                 }
 
                 switch (c)
                 {
-                    case '+':
-                        if (IsAcceptable())
-                        {
-                            Advance();
-                            yield return Emit(new Token(TokenType.Add, "+", _pos - 1));
-                        }
-                        break;
-                    case '-':
-                        if (IsAcceptable())
-                        {
-                            Advance();
-                            yield return Emit(new Token(TokenType.Subtract, "-", _pos - 1));
-                        }
-                        else if (char.IsDigit(Peek(1)))
-                            yield return Emit(ReadNumber(true));
-                        break;
-                    case '*':
-                        if (IsAcceptable())
-                        {
-                            Advance();
-                            yield return Emit(new Token(TokenType.Multiply, "*", _pos - 1));
-                        }
-                        break;
-                    case '/':
-                        if (IsAcceptable())
-                        {
-                            Advance();
-                            yield return Emit(new Token(TokenType.Divide, "/", _pos - 1));
-                        }
-                        break;
+                    // CHANGED: arithmetic operators are always emitted as operator tokens.
+                    // The parser decides whether "-" / "+" is binary (a - b) or unary (-b).
+                    // Before, an operator without a left operand was not consumed at all, so
+                    // _pos never advanced -> infinite loop on input like "-x", "+ 1" or "* 5".
+                    case '+': yield return Simple(TokenType.Add); break;
+                    case '-': yield return Simple(TokenType.Subtract); break;
+                    case '*': yield return Simple(TokenType.Multiply); break;
+                    case '/': yield return Simple(TokenType.Divide); break;
+                    case '%': yield return Simple(TokenType.Modulo); break;
+
                     case '=':
                         if (Peek(1) == '=')
                         {
                             Advance(); // =
                             Advance(); // =
-                            yield return Emit(new Token(TokenType.DoubleEquals, "==", _pos - 2));
+                            yield return new Token(TokenType.DoubleEquals, "==", _pos - 2);
                         }
                         else
                         {
                             Advance();
-                            yield return Emit(new Token(TokenType.Equals, "=", _pos - 1));
+                            yield return new Token(TokenType.Equals, "=", _pos - 1);
                         }
                         break;
 
@@ -109,58 +90,92 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
                         {
                             Advance();
                             Advance();
-                            yield return Emit(new Token(TokenType.NotEquals, "!=", _pos - 2));
+                            yield return new Token(TokenType.NotEquals, "!=", _pos - 2);
                         }
                         else
                         {
                             Advance();
-                            yield return Emit(new Token(TokenType.Not, "!", _pos - 1));
+                            yield return new Token(TokenType.Not, "!", _pos - 1);
                         }
                         break;
+
                     case '>':
                         if (Peek(1) == '=')
                         {
                             Advance(); // >
                             Advance(); // =
-                            yield return Emit(new Token(TokenType.BiggerThenEquals, ">=", _pos - 2));
+                            yield return new Token(TokenType.BiggerThenEquals, ">=", _pos - 2);
                         }
                         else
                         {
                             Advance();
-                            yield return Emit(new Token(TokenType.Bigger, ">", _pos - 1));
+                            yield return new Token(TokenType.Bigger, ">", _pos - 1);
                         }
                         break;
+
                     case '<':
                         if (Peek(1) == '=')
                         {
                             Advance(); // <
                             Advance(); // =
-                            yield return Emit(new Token(TokenType.SmallerThenEquals, "<=", _pos - 2));
+                            yield return new Token(TokenType.SmallerThenEquals, "<=", _pos - 2);
                         }
                         else
                         {
                             Advance();
-                            yield return Emit(new Token(TokenType.Smaller, "<", _pos - 1));
+                            yield return new Token(TokenType.Smaller, "<", _pos - 1);
                         }
                         break;
 
-                    case '"':
-                        yield return Emit(ReadString());
+                    // NEW: C#-style logical operators. A single "&" or "|" is still an error.
+                    case '&':
+                        if (Peek(1) != '&')
+                            throw new InvalidOperationException("Unexpected char: " + c);
+                        Advance();
+                        Advance();
+                        yield return new Token(TokenType.And, "&&", _pos - 2);
                         break;
 
-                    case '.': yield return Emit(Simple(TokenType.Dot)); break;
-                    case ',': yield return Emit(Simple(TokenType.Comma)); break;
-                    case '(': yield return Emit(Simple(TokenType.OpenParen)); break;
-                    case ')': yield return Emit(Simple(TokenType.CloseParen)); break;
+                    case '|':
+                        if (Peek(1) != '|')
+                            throw new InvalidOperationException("Unexpected char: " + c);
+                        Advance();
+                        Advance();
+                        yield return new Token(TokenType.Or, "||", _pos - 2);
+                        break;
+
+                    // NEW: "??" (null-coalescing) and "?" / ":" (ternary)
+                    case '?':
+                        if (Peek(1) == '?')
+                        {
+                            Advance();
+                            Advance();
+                            yield return new Token(TokenType.NullCoalesce, "??", _pos - 2);
+                        }
+                        else
+                            yield return Simple(TokenType.Question);
+                        break;
+
+                    case ':': yield return Simple(TokenType.Colon); break;
+
+                    case '"':
+                        yield return ReadString();
+                        break;
+
+                    case '.': yield return Simple(TokenType.Dot); break;
+                    case ',': yield return Simple(TokenType.Comma); break;
+                    case '(': yield return Simple(TokenType.OpenParen); break;
+                    case ')': yield return Simple(TokenType.CloseParen); break;
+
+                    // NEW: block braces and statement terminator
+                    case '{': yield return Simple(TokenType.OpenBrace); break;
+                    case '}': yield return Simple(TokenType.CloseBrace); break;
+                    case ';': yield return Simple(TokenType.Semicolon); break;
 
                     default:
-                        // NEW: '#' never appears in valid DSL syntax. When this Tokenizer
-                        // is used to find the boundary of an inline expression embedded in
-                        // template text (e.g. "#If cond#End" or "#If cond and-more-html"),
-                        // a directive marker showing up right after an expression is a
-                        // completely ordinary, valid boundary — not a syntax error. Stop
-                        // cleanly here instead of throwing; _pos is left exactly at '#',
-                        // so the EndOfFile token below carries that exact position.
+                        // '#' never appears in valid DSL syntax. When this Tokenizer is used to
+                        // find the boundary of an inline expression embedded in template text,
+                        // a directive marker right after an expression is a valid boundary.
                         if (c == '#')
                         {
                             stopped = true;
@@ -201,12 +216,22 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
                     break;
                 }
 
-                // Escape 
+                // Escape
                 if (c == '\\')
                 {
                     _pos++;
                     char escaped = Peek();
-                    sb.Append(escaped);
+
+                    // CHANGED: \n \t \r are real escapes now (before, "\n" produced the letter n).
+                    // Any other escaped char (\" \\ ...) is appended as it is, like before.
+                    switch (escaped)
+                    {
+                        case 'n': sb.Append('\n'); break;
+                        case 't': sb.Append('\t'); break;
+                        case 'r': sb.Append('\r'); break;
+                        default: sb.Append(escaped); break;
+                    }
+
                     _pos++;
                     continue;
                 }
@@ -230,10 +255,10 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
             {
                 case "if": return new Token(TokenType.If, value, start);
                 case "else": return new Token(TokenType.Else, value, start);
-                case "begin": return new Token(TokenType.Begin, value, start);
-                case "end": return new Token(TokenType.End, value, start);
-                case "and": return new Token(TokenType.And, value, start);
-                case "or": return new Token(TokenType.Or, value, start);
+                //case "begin": return new Token(TokenType.Begin, value, start);
+                //case "end": return new Token(TokenType.End, value, start);
+                case "&&": return new Token(TokenType.And, value, start);
+                case "||": return new Token(TokenType.Or, value, start);
                 case "true":
                 case "false": return new Token(TokenType.Boolean, value, start);
                 case "null": return new Token(TokenType.Null, value, start);
@@ -242,16 +267,14 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
             return new Token(TokenType.Identifier, value, start);
         }
 
-        private Token ReadNumber(bool includeDash = false)
+        private Token ReadNumber()
         {
             int start = _pos;
-
-            if (includeDash) _pos++;
 
             while (!IsEnd() && char.IsDigit(Peek()))
                 _pos++;
 
-            // Decimal part — only consume the dot if followed by a digit, so a plain
+            // Decimal part: only consume the dot if followed by a digit, so a plain
             // "." used for member access is never swallowed by mistake.
             if (!IsEnd() && Peek() == '.' && char.IsDigit(Peek(1)))
             {

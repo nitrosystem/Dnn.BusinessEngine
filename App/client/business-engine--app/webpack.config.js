@@ -2,8 +2,8 @@ const path = require('path');
 const TerserPlugin = require('terser-webpack-plugin');
 const config = {
     mode: 'production',
-    //devtool: false,
-    devtool: 'source-map',
+    devtool: false,
+    //devtool: 'source-map',
     performance: {
         hints: false,
     },
@@ -28,8 +28,8 @@ const config = {
                 terserOptions: {
                     ecma: 2020,
                     compress: {
-                        // drop_console: true,
-                        // drop_debugger: true,
+                         //drop_console: true,
+                         drop_debugger: true,
                         passes: 2,
                     },
                     mangle: false,

@@ -10,13 +10,11 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine.Enums
 
         If,
         Else,
-        Begin,
-        End,
 
         Equals,
         DoubleEquals,
         NotEquals,
-        Not,           // NEW: standalone "!" (unary negation), distinct from "!="
+        Not,         
         And,
         Or,
 
@@ -35,6 +33,15 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine.Enums
         OpenParen,
         CloseParen,
 
-        EndOfFile
+        EndOfFile,
+
+        Modulo,        
+        Question,      
+        NullCoalesce,  
+        Colon,         
+
+        OpenBrace,     
+        CloseBrace,    
+        Semicolon,     
     }
 }

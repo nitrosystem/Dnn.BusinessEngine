@@ -91,6 +91,7 @@
     <Compile Include="DslEngine\Expressions\LiteralExpression.cs" />
     <Compile Include="DslEngine\Expressions\MemberAccessExpression.cs" />
     <Compile Include="DslEngine\Expressions\MemberAccessResolver.cs" />
+    <Compile Include="DslEngine\Expressions\TernaryExpression.cs" />
     <Compile Include="DslEngine\Expressions\UnaryExpression.cs" />
     <Compile Include="DslEngine\Models\Token.cs" />
     <Compile Include="DslEngine\Statements\AssignmentStatement.cs" />

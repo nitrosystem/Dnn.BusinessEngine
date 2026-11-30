@@ -37,6 +37,12 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
                 return;
             }
 
+            if (stmt is FunctionCallStatement)
+            {
+                ExecuteFunctionCall((FunctionCallStatement)stmt, ctx);
+                return;
+            }
+
             throw new NotSupportedException();
         }
 
@@ -75,6 +81,15 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
             }
 
             _resolver.SetValue(root, path[path.Count - 1], value);
+        }
+
+        private void ExecuteFunctionCall(FunctionCallStatement stmt, IExpressionContext ctx)
+        {
+            var args = new object[stmt.Arguments.Count];
+            for (int i = 0; i < args.Length; i++)
+                args[i] = _compiler.Compile(stmt.Arguments[i], ctx)(ctx);
+
+            ctx.InvokeFunction(stmt.FunctionName, args);
         }
     }
 }

@@ -109,39 +109,35 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
 
             if (Current.Type == TokenType.Identifier)
             {
-                if (Peek(1).Type == TokenType.OpenParen)
-                    return ParseFunctionCall();
+                DslStatement stmt = Peek(1).Type == TokenType.OpenParen
+                   ? (DslStatement)ParseFunctionCall()
+                   : ParseAssignment();
 
-                return ParseAssignment();
+                // ";" is mandatory after an assignment / function-call statement (like C#).
+                Expect(TokenType.Semicolon);
+                return stmt;
             }
 
             throw new InvalidOperationException("Invalid statement");
         }
 
         // ===================== If =====================
+
         private IfStatement ParseIf()
         {
             Expect(TokenType.If);
-            var condition = ParseExpression();
+            var condition = ParseExpression(); // "if a" and "if (a)" both work: "(a)" is a grouped expression
 
-            Expect(TokenType.Begin);
-            var thenList = new List<DslStatement>();
-
-            while (Current.Type != TokenType.End)
-                thenList.Add(ParseStatement());
-
-            Expect(TokenType.End);
+            var thenList = ParseBlock();
 
             List<DslStatement> elseList = null;
             if (Match(TokenType.Else))
             {
-                Expect(TokenType.Begin);
-                elseList = new List<DslStatement>();
-
-                while (Current.Type != TokenType.End)
-                    elseList.Add(ParseStatement());
-
-                Expect(TokenType.End);
+                //  "else if" is parsed as an else-list holding one nested IfStatement
+                if (Current.Type == TokenType.If)
+                    elseList = new List<DslStatement> { ParseIf() };
+                else
+                    elseList = ParseBlock();
             }
 
             return new IfStatement
@@ -150,6 +146,23 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
                 Then = thenList,
                 Else = elseList
             };
+        }
+
+        //  "{ ... }" (C# style)
+        private List<DslStatement> ParseBlock()
+        {
+            TokenType closer;
+            if (Match(TokenType.OpenBrace))
+                closer = TokenType.CloseBrace;
+            else
+                throw new InvalidOperationException("Expected: OpenBrace {");
+
+            var list = new List<DslStatement>();
+            while (Current.Type != closer)
+                list.Add(ParseStatement()); // throws at EndOfFile, so this never loops forever
+
+            Expect(closer);
+            return list;
         }
 
         // ===================== Assignment =====================
@@ -198,7 +211,124 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
         // Entry point
         private ExpressionBase ParseExpression()
         {
-            return ParseOr();
+            return ParseTernary();
+        }
+
+        //  cond ? a : b   (right-associative; both branches are full expressions, like C#)
+        private ExpressionBase ParseTernary()
+        {
+            var condition = ParseCoalesce();
+            if (!Match(TokenType.Question))
+                return condition;
+
+            var whenTrue = ParseTernary();
+            Expect(TokenType.Colon);
+            var whenFalse = ParseTernary();
+
+            return new TernaryExpression
+            {
+                Condition = condition,
+                WhenTrue = whenTrue,
+                WhenFalse = whenFalse
+            };
+        }
+
+        //  a ?? b   (right-associative, binds tighter than ?: and weaker than ||)
+        private ExpressionBase ParseCoalesce()
+        {
+            var left = ParseOr();
+            if (!Match(TokenType.NullCoalesce))
+                return left;
+
+            var right = ParseCoalesce();
+            return new BinaryExpression
+            {
+                Left = left,
+                Operator = "??",
+                Right = right
+            };
+        }
+
+        // > , >= , < , <=
+        private ExpressionBase ParseRelational()
+        {
+            return ParseBinaryLevel(ParseAdditive,
+                TokenType.Bigger, TokenType.BiggerThenEquals,
+                TokenType.Smaller, TokenType.SmallerThenEquals);
+        }
+
+        // + , -
+        private ExpressionBase ParseAdditive()
+        {
+            return ParseBinaryLevel(ParseMultiplicative, TokenType.Add, TokenType.Subtract);
+        }
+
+        // * , / , %
+        private ExpressionBase ParseMultiplicative()
+        {
+            return ParseBinaryLevel(ParseUnary, TokenType.Multiply, TokenType.Divide, TokenType.Modulo);
+        }
+
+        // One left-associative binary level: operand (op operand)*
+        private ExpressionBase ParseBinaryLevel(Func<ExpressionBase> parseOperand, params TokenType[] operators)
+        {
+            var left = parseOperand();
+
+            while (Array.IndexOf(operators, Current.Type) >= 0)
+            {
+                string op = Consume().Value;
+                var right = parseOperand();
+
+                left = new BinaryExpression
+                {
+                    Left = left,
+                    Operator = op,
+                    Right = right
+                };
+            }
+
+            return left;
+        }
+
+        // Prefix operators: "!" (logical not), "-" (negation), "+" (no-op).
+        private ExpressionBase ParseUnary()
+        {
+            if (Match(TokenType.Not))
+            {
+                var operand = ParseUnary(); // allows "!!x" too, harmless
+                return new UnaryExpression
+                {
+                    Operator = "!",
+                    Operand = operand
+                };
+            }
+
+            //  unary minus. The Tokenizer no longer glues "-" to a number, so "-5"
+            // arrives here as Subtract + Number. A numeric literal is folded back into a
+            // plain negative LiteralExpression (the same AST the old Tokenizer produced).
+            if (Match(TokenType.Subtract))
+            {
+                var operand = ParseUnary();
+
+                var literal = operand as LiteralExpression;
+                if (literal != null)
+                {
+                    if (literal.Value is int) return new LiteralExpression { Value = -(int)literal.Value };
+                    if (literal.Value is long) return new LiteralExpression { Value = -(long)literal.Value };
+                    if (literal.Value is double) return new LiteralExpression { Value = -(double)literal.Value };
+                }
+
+                return new UnaryExpression
+                {
+                    Operator = "-",
+                    Operand = operand
+                };
+            }
+
+            if (Match(TokenType.Add))
+                return ParseUnary();
+
+            return ParsePrimary();
         }
 
         // OR 
@@ -212,7 +342,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
                 left = new BinaryExpression
                 {
                     Left = left,
-                    Operator = "or",
+                    Operator = "||",
                     Right = right
                 };
             }
@@ -231,7 +361,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
                 left = new BinaryExpression
                 {
                     Left = left,
-                    Operator = "and",
+                    Operator = "&&",
                     Right = right
                 };
             }
@@ -269,25 +399,6 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
             return left;
         }
 
-        // Unary "!" (logical negation). Note: unary minus (e.g. "-order.Total") is
-        // still not supported here — Subtract is only ever parsed as a binary
-        // operator above. Only a leading numeric literal like "-5" works, via the
-        // Tokenizer's includeDash heuristic.
-        private ExpressionBase ParseUnary()
-        {
-            if (Match(TokenType.Not))
-            {
-                var operand = ParseUnary(); // allows "!!x" too, harmless
-                return new UnaryExpression
-                {
-                    Operator = "!",
-                    Operand = operand
-                };
-            }
-
-            return ParsePrimary();
-        }
-
         // ===================== Primary =====================
         private ExpressionBase ParsePrimary()
         {
@@ -310,11 +421,28 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine
             if (Current.Type == TokenType.Number)
             {
                 var raw = Consume().Value;
-                object value = raw.Contains(".")
-                    ? (object)double.Parse(raw, CultureInfo.InvariantCulture)
-                    : int.Parse(raw, CultureInfo.InvariantCulture);
+
+                // CHANGED: falls back to long when the value does not fit an int
+                // (before, "3000000000" threw OverflowException).
+                object value;
+                int intValue;
+                if (raw.Contains("."))
+                    value = double.Parse(raw, CultureInfo.InvariantCulture);
+                else if (int.TryParse(raw, NumberStyles.None, CultureInfo.InvariantCulture, out intValue))
+                    value = intValue;
+                else
+                    value = long.Parse(raw, CultureInfo.InvariantCulture);
 
                 return new LiteralExpression { Value = value };
+            }
+
+            // NEW: grouping "(a || b) && c"
+            if (Current.Type == TokenType.OpenParen)
+            {
+                Consume();
+                var inner = ParseExpression();
+                Expect(TokenType.CloseParen);
+                return inner;
             }
 
             if (Current.Type == TokenType.Null)

@@ -12,6 +12,12 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine.Expressions
         private static readonly MethodInfo ObjectEqualsMethod =
             typeof(object).GetMethod(nameof(object.Equals), new[] { typeof(object), typeof(object) });
 
+        private static readonly MethodInfo StringConcatMethod =
+                    typeof(string).GetMethod(nameof(string.Concat), new[] { typeof(object), typeof(object) });
+
+        private static readonly MethodInfo NegateRuntimeMethod =
+            typeof(ExpressionCompiler).GetMethod(nameof(NegateRuntime));
+
         public override Expression BuildExpression(ExpressionBase expression, ParameterExpression ctx)
         {
             if (expression is LiteralExpression)
@@ -35,16 +41,19 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine.Expressions
                 return BuildBinary((BinaryExpression)expression, ctx);
             }
 
-            // NEW
             if (expression is UnaryExpression)
             {
                 return BuildUnary((UnaryExpression)expression, ctx);
             }
 
+            if (expression is TernaryExpression)
+            {
+                return BuildTernary((TernaryExpression)expression, ctx);
+            }
+
             throw new NotSupportedException("Expression not supported");
         }
 
-        // NEW
         private Expression BuildUnary(UnaryExpression expr, ParameterExpression ctx)
         {
             var operand = BuildExpression(expr.Operand, ctx);
@@ -53,47 +62,111 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine.Expressions
             {
                 case "!":
                     // Operand often arrives boxed as "object" (e.g. resolved through
-                    // a dictionary-backed member access) — convert before Expression.Not,
-                    // same reasoning as the object-vs-value-type handling in BuildBinary.
-                    var boolOperand = operand.Type == typeof(bool)
-                        ? operand
-                        : Expression.Convert(operand, typeof(bool));
-                    return Expression.Not(boolOperand);
+                    // a dictionary-backed member access): convert before Expression.Not.
+                    return Expression.Not(AsBool(operand));
+
+                case "-":
+                    // Boxed operand: the real numeric type is only known at runtime.
+                    if (operand.Type == typeof(object))
+                        return Expression.Call(NegateRuntimeMethod, operand);
+
+                    return Expression.Negate(operand);
             }
 
             throw new InvalidOperationException("Invalid unary operator");
         }
 
-        private Expression BuildBinary1(BinaryExpression expr, ParameterExpression ctx)
+        private static Expression AsBool(Expression expr)
         {
-            var left = BuildExpression(expr.Left, ctx);
-            var right = BuildExpression(expr.Right, ctx);
+            return expr.Type == typeof(bool) ? expr : Expression.Convert(expr, typeof(bool));
+        }
 
-            left = UnifyTypes(left, right, out right);
+        // NEW: cond ? a : b
+        private Expression BuildTernary(TernaryExpression expr, ParameterExpression ctx)
+        {
+            var test = AsBool(BuildExpression(expr.Condition, ctx));
+            var whenTrue = BuildExpression(expr.WhenTrue, ctx);
+            var whenFalse = BuildExpression(expr.WhenFalse, ctx);
 
-            switch (expr.Operator)
+            // Both branches must have the same type for Expression.Condition.
+            if (whenTrue.Type != whenFalse.Type)
             {
-                case "+": return Expression.Add(left, right);
-                case "-": return Expression.Subtract(left, right);
-                case "*": return Expression.Multiply(left, right);
-                case "/": return Expression.Divide(left, right);
-                case "==": return Expression.Equal(left, right);
-                case "!=": return Expression.NotEqual(left, right);
-                case ">": return Expression.GreaterThan(left, right);
-                case ">=": return Expression.GreaterThanOrEqual(left, right);
-                case "<": return Expression.LessThan(left, right);
-                case "<=": return Expression.LessThanOrEqual(left, right);
-                case "and": return Expression.AndAlso(left, right);
-                case "or": return Expression.OrElse(left, right);
+                if (IsPlainNumeric(whenTrue.Type) && IsPlainNumeric(whenFalse.Type))
+                {
+                    var target = GetWiderType(whenTrue.Type, whenFalse.Type);
+                    whenTrue = Expression.Convert(whenTrue, target);
+                    whenFalse = Expression.Convert(whenFalse, target);
+                }
+                else
+                {
+                    whenTrue = Expression.Convert(whenTrue, typeof(object));
+                    whenFalse = Expression.Convert(whenFalse, typeof(object));
+                }
             }
 
-            throw new InvalidOperationException("Invalid operator");
+            return Expression.Condition(test, whenTrue, whenFalse);
+        }
+
+        //  a ?? b
+        private Expression BuildCoalesce(Expression left, Expression right)
+        {
+            // A non-nullable value type is never null, so "a ?? b" is just "a"
+            // (C# reports an error here, we stay lenient).
+            if (left.Type.IsValueType && !IsNullable(left.Type))
+                return left;
+
+            if (left.Type == right.Type ||
+                (IsNullable(left.Type) && Nullable.GetUnderlyingType(left.Type) == right.Type))
+                return Expression.Coalesce(left, right);
+
+            return Expression.Coalesce(
+                Expression.Convert(left, typeof(object)),
+                Expression.Convert(right, typeof(object)));
+        }
+
+        private static bool IsPlainNumeric(Type type)
+        {
+            return type == typeof(int) || type == typeof(long) ||
+                   type == typeof(float) || type == typeof(double);
+        }
+
+        public static object NegateRuntime(object value)
+        {
+            if (value == null) return null;
+            if (value is int) return -(int)value;
+            if (value is long) return -(long)value;
+            if (value is double) return -(double)value;
+            if (value is float) return -(float)value;
+            if (value is decimal) return -(decimal)value;
+
+            throw new InvalidOperationException("Cannot negate a value of type " + value.GetType().Name);
         }
 
         private Expression BuildBinary(BinaryExpression expr, ParameterExpression ctx)
         {
             var left = BuildExpression(expr.Left, ctx);
             var right = BuildExpression(expr.Right, ctx);
+
+            //  a ?? b
+            if (expr.Operator == "??")
+                return BuildCoalesce(left, right);
+
+            //  ("&&" / "||" produce the same operators). Boxed (object) operands
+            // are converted to bool first; before, AndAlso/OrElse threw for object operands.
+            if (expr.Operator == "and")
+                return Expression.AndAlso(AsBool(left), AsBool(right));
+            if (expr.Operator == "or")
+                return Expression.OrElse(AsBool(left), AsBool(right));
+
+            // NEW: "+" with a string on either side is concatenation
+            // (Expression.Add has no string overload, it threw before).
+            if (expr.Operator == "+" && (left.Type == typeof(string) || right.Type == typeof(string)))
+            {
+                return Expression.Call(
+                    StringConcatMethod,
+                    Expression.Convert(left, typeof(object)),
+                    Expression.Convert(right, typeof(object)));
+            }
 
             left = UnifyTypes(left, right, out right);
 
@@ -123,14 +196,15 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DslEngine.Expressions
                 case "-": return Expression.Subtract(left, right);
                 case "*": return Expression.Multiply(left, right);
                 case "/": return Expression.Divide(left, right);
+                case "%": return Expression.Modulo(left, right);
                 case "==": return Expression.Equal(left, right);
                 case "!=": return Expression.NotEqual(left, right);
                 case ">": return Expression.GreaterThan(left, right);
                 case ">=": return Expression.GreaterThanOrEqual(left, right);
                 case "<": return Expression.LessThan(left, right);
                 case "<=": return Expression.LessThanOrEqual(left, right);
-                case "and": return Expression.AndAlso(left, right);
-                case "or": return Expression.OrElse(left, right);
+                case "&&": return Expression.AndAlso(left, right);
+                case "||": return Expression.OrElse(left, right);
             }
 
             throw new InvalidOperationException("Invalid operator");
