@@ -2,7 +2,7 @@
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.Base;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.Entity;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.Action;
-using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.AppModel;
+using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.Model;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.Dashboard;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.DefinedList;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.Extension;
@@ -11,7 +11,7 @@ using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.Module;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.Service;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.Template;
 using NitroSystem.Dnn.BusinessEngine.Repository.Action;
-using NitroSystem.Dnn.BusinessEngine.Repository.AppModel;
+using NitroSystem.Dnn.BusinessEngine.Repository.Model;
 using NitroSystem.Dnn.BusinessEngine.Repository.Base;
 using NitroSystem.Dnn.BusinessEngine.Repository.Dashboard;
 using NitroSystem.Dnn.BusinessEngine.Repository.DefinedList;
@@ -39,8 +39,8 @@ namespace NitroSystem.Dnn.BusinessEngine.Repository
             services.AddScoped<IGroupRepository, GroupRepository>();
             services.AddScoped<IEntityRepository, EntityRepository>();
             services.AddScoped<IEntityColumnRepository, EntityColumnRepository>();
-            services.AddScoped<IAppModelRepository, AppModelRepository>();
-            services.AddScoped<IAppModelPropertyRepository, AppModelPropertyRepository>();
+            services.AddScoped<IModelRepository, ModelRepository>();
+            services.AddScoped<IModelPropertyRepository, ModelPropertyRepository>();
             services.AddScoped<IServiceTypeRepository, ServiceTypeRepository>();
             services.AddScoped<IServiceRepository, ServiceRepository>();
             services.AddScoped<IServiceParamRepository, ServiceParamRepository>();

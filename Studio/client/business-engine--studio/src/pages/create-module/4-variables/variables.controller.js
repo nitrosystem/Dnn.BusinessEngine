@@ -46,7 +46,7 @@ export class CreateModuleVariablesController {
 
         this.apiService.get('Module', 'GetModuleVariables', { scenarioId, moduleId: id }).then((data) => {
             this.variableTypes = data.VariableTypes;
-            this.appModels = data.AppModels;
+            this.models = data.Models;
             this.variables = data.Variables ?? [];
             this.module = { Id: id };
             this.filter = {};
@@ -266,11 +266,11 @@ export class CreateModuleVariablesController {
             Scope: {
                 required: true,
             },
-            AppModelId: {
-                id: 'drpAppModel',
+            ModelId: {
+                id: 'drpModel',
                 rule: (value) => {
-                    if (!value && (this.variable.VariableType === 'AppModel' ||
-                        this.variable.VariableType === 'AppModelList')
+                    if (!value && (this.variable.VariableType === 'Model' ||
+                        this.variable.VariableType === 'ModelList')
                     )
                         return false;
 
@@ -292,8 +292,8 @@ export class CreateModuleVariablesController {
 
     _setModelName() {
         this.variables.forEach(variable => {
-            if (variable.AppModelId)
-                variable.ModelName = this.appModels.find(m => m.Id === variable.AppModelId)?.ModelName;
+            if (variable.ModelId)
+                variable.ModelName = this.models.find(m => m.Id === variable.ModelId)?.ModelName;
         });
     }
 

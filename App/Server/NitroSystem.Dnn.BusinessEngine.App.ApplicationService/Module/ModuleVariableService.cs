@@ -5,7 +5,7 @@ using NitroSystem.Dnn.BusinessEngine.Abstractions.Shared.Enums;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Shared.Models;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.Module;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Tables.Module;
-using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Tables.AppModel;
+using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Tables.Model;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Procedures.Module;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.App.ApplicationService.Contracts;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.App.ApplicationService.Dto;
@@ -28,11 +28,11 @@ namespace NitroSystem.Dnn.BusinessEngine.App.ApplicationService.Module
             ModuleVariableScope toScope)
         {
             var results = await _moduleVariableRepository.GetsAsync(moduleId, fromScope, toScope);
-            return HybridMapper.MapWithChildren<ModuleVariableSpResult, ModuleVariableDto, AppModelPropertyInfo, PropertyInfo>(
+            return HybridMapper.MapWithChildren<ModuleVariableSpResult, ModuleVariableDto, ModelPropertyInfo, PropertyInfo>(
                parents: results.Variables,
                children: results.Properties,
-               parentKeySelector: p => p.AppModelId,
-               childKeySelector: c => c.AppModelId,
+               parentKeySelector: p => p.ModelId,
+               childKeySelector: c => c.ModelId,
                assignChildren: (parent, childs) => parent.Properties = childs
            );
         }

@@ -48,9 +48,9 @@
     <!------------------------------------>
     <div class="b-field">
         <label class="form-label">Script</label>
-        <div html-editor ng-model="$.clientBehavior.Script"
-            data-source="['fields','form','_b','variables','actionParams']" data-language="javascript"
-            data-height="320px" required>
+        <div dsl-editor ng-model="$.clientBehavior.Script" editor-id="monacoEditor_Behavior{{$.module.Id}}"
+            suggestions="$.suggestions" builtin-functions="$.builtinFunctions" data-height="300px"
+            fixed-overflow-widgets="false" required>
         </div>
     </div>
 

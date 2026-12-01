@@ -31,7 +31,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
     public class ModuleController : DnnApiController
     {
         private readonly IBaseService _baseService;
-        private readonly IAppModelService _appModelServices;
+        private readonly IModelService _modelServices;
         private readonly IServiceFactory _serviceFactory;
         private readonly IDashboardService _dashboardService;
         private readonly IModuleService _moduleService;
@@ -44,7 +44,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
 
         public ModuleController(
             IBaseService globalService,
-            IAppModelService appModelService,
+            IModelService modelService,
             IServiceFactory serviceFactory,
             IDashboardService dashboardService,
             IModuleService moduleService,
@@ -57,7 +57,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
         )
         {
             _baseService = globalService;
-            _appModelServices = appModelService;
+            _modelServices = modelService;
             _serviceFactory = serviceFactory;
             _dashboardService = dashboardService;
             _moduleService = moduleService;
@@ -474,8 +474,8 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
                 //Get Variables view model for management
                 var variables = await _moduleVariableService.GetVariablesViewModelAsync(moduleId);
 
-                //Get App Models for variables that their type is AppModel/AppModelList
-                var appModels = await _appModelServices.GetAppModelsListItemAsync(scenarioId, "ModelName");
+                //Get Models for variables that their type is Model/ModelList
+                var models = await _modelServices.GetModelsListItemAsync(scenarioId, "ModelName");
 
                 //Get system type in c#
                 var variableTypes = Constants.VariableTypes.Select(vt => new { Text = vt.Key, Value = vt.Value });
@@ -484,7 +484,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
                 {
                     VariableTypes = variableTypes,
                     Variables = variables,
-                    AppModels = appModels
+                    Models = models
                 });
             }
             catch (Exception ex)

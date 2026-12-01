@@ -32,7 +32,7 @@ class CustomQueryServiceController {
     }
 
     onPageLoad() {
-        this.appModels = this.serviceController.extensionDependency.AppModels;
+        this.models = this.serviceController.extensionDependency.Models;
         this.customQueryService = this.serviceController.extensionService ??
         {
             Query: 'CREATE PROCEDURE {Schema}.{ProcedureName}\nAS BEGIN\n\t\nEND',

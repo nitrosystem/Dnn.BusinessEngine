@@ -33,8 +33,8 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Engine.BuildModule.Services
             _onProgress = progress;
 
             var resourcesLookup = resources.ToLookup(r => r.ResourceContentType);
-            var scripts = await BuildScripts(resourcesLookup[ResourceContentType.Js]);
             var styles = await BuildStyles(resourcesLookup[ResourceContentType.Css]);
+            var scripts = await BuildScripts(resourcesLookup[ResourceContentType.Js]);
             return (scripts, styles);
         }
 
@@ -108,7 +108,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Engine.BuildModule.Services
             foreach (var chunk in stylesChunks)
                 finalBuilder.AppendLine(chunk);
 
-            _onProgress.Invoke($"Merged style resourcess for  {_module.ModuleName} module", 87.5);
+            _onProgress.Invoke($"Merged style resources for  {_module.ModuleName} module", 87.5);
 
             return finalBuilder.ToString();
         }
@@ -168,7 +168,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Engine.BuildModule.Services
             foreach (var chunk in scriptChunks)
                 finalBuilder.AppendLine(chunk);
 
-            _onProgress.Invoke($"Merged style resourcess for  {_module.ModuleName} module", 90);
+            _onProgress.Invoke($"Merged script resources for  {_module.ModuleName} module", 90);
 
             return finalBuilder.ToString();
         }

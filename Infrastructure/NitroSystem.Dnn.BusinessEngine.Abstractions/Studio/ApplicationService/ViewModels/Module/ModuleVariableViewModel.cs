@@ -7,7 +7,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Abstractions.Studio.ApplicationService.
     {
         public Guid Id { get; set; }
         public Guid ModuleId { get; set; }
-        public Guid? AppModelId { get; set; }
+        public Guid? ModelId { get; set; }
         public string VariableType { get; set; }
         public string VariableName { get; set; }
         public string GroupName { get; set; }

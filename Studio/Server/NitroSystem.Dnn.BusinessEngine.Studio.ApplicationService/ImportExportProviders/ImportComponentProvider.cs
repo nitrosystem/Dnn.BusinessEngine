@@ -6,7 +6,7 @@ using NitroSystem.Dnn.BusinessEngine.Core.ImportExport.Contracts;
 using NitroSystem.Dnn.BusinessEngine.Core.ImportExport.Enums;
 using NitroSystem.Dnn.BusinessEngine.Core.ImportExport.Import;
 using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Action;
-using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.AppModel;
+using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Model;
 using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Base;
 using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Dashboard;
 using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.DefinedList;
@@ -46,8 +46,8 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.ImportExportP
                     },
                     new ImportComponent
                     {
-                        Name = "AppModel",
-                        Service = _sp.GetRequiredService<AppModelService>(),
+                        Name = "Model",
+                        Service = _sp.GetRequiredService<ModelService>(),
                         Priority = 3
                     },
                     new ImportComponent

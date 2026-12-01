@@ -12,8 +12,8 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Engine.TypeBuilder.Middlewares
         public async Task<BuildTypeResponse> InvokeAsync(IEngineContext context, BuildTypeRequest request, Func<Task<BuildTypeResponse>> next, Action<string, double> progress = null)
         {
             var scenarioFolder = StringHelper.ToKebabCase(request.ScenarioName);
-            var relativePath = $"{request.RelativePath}{scenarioFolder}/_app-model-types";
-            var outputDirectory = $@"{request.BasePath}{scenarioFolder}\_app-model-types";
+            var relativePath = $"{request.RelativePath}{scenarioFolder}/_model-types";
+            var outputDirectory = $@"{request.BasePath}{scenarioFolder}\_model-types";
             if (!Directory.Exists(outputDirectory)) Directory.CreateDirectory(outputDirectory);
 
             context.Set("OutputDirectory", outputDirectory);

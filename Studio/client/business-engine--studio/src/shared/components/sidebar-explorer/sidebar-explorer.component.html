@@ -86,50 +86,50 @@
                 </ul>
             </li>
             <!------------------------------------>
-            <!--App Models-->
+            <!--Models-->
             <!------------------------------------>
-            <li class="exp-item exp-has-childs exp-app-models">
-                <a class="exp-label collapsed" data-bs-toggle="collapse" data-bs-target="#expAppModelItems"
-                    ng-class="{'collapsed':!$.isExpanded('app-models','create-app-model')}">
+            <li class="exp-item exp-has-childs exp-models">
+                <a class="exp-label collapsed" data-bs-toggle="collapse" data-bs-target="#expModelItems"
+                    ng-class="{'collapsed':!$.isExpanded('models','create-model')}">
                     <i class="codicon codicon-chevron-down exp-arrow-icon"></i>
-                    <i class="codicon codicon-type-hierarchy-super"></i> App Models
+                    <i class="codicon codicon-type-hierarchy-super"></i> Models
                 </a>
                 <span class="hover-wrapper">
-                    <i class="codicon codicon-plus" ng-click="$.onItemClick($event,'create-app-model')"></i>
+                    <i class="codicon codicon-plus" ng-click="$.onItemClick($event,'create-model')"></i>
                     <i class="codicon codicon-collapse-all" data-bs-toggle="collapse"
-                        data-bs-target="#expAppModelItems"></i>
+                        data-bs-target="#expModelItems"></i>
                 </span>
-                <ul class="exp-sub-items collapse" id="expAppModelItems" data-items="'app-models','create-app-model'"
-                    ng-class="{'show':$.searchItem || $.isExpanded('app-models','create-app-model')}">
+                <ul class="exp-sub-items collapse" id="expModelItems" data-items="'models','create-model'"
+                    ng-class="{'show':$.searchItem || $.isExpanded('models','create-model')}">
                     <li class="exp-item">
-                        <a class="exp-label" ng-click="$.onItemClick($event,'app-models')"
-                            ng-class="{'active':$.$rootScope.explorerCurrentItem==='app-models'}">
-                            <i class="codicon codicon-type-hierarchy-super"></i> App Models
+                        <a class="exp-label" ng-click="$.onItemClick($event,'models')"
+                            ng-class="{'active':$.$rootScope.explorerCurrentItem==='models'}">
+                            <i class="codicon codicon-type-hierarchy-super"></i> Models
                         </a>
                     </li>
                     <li class="exp-item">
-                        <a class="exp-label" ng-click="$.onItemClick($event,'create-app-model')"
-                            ng-class="{'active':$.$rootScope.explorerCurrentItem==='create-app-model'}">
-                            <i class="codicon codicon-new-file"></i> New App Model
+                        <a class="exp-label" ng-click="$.onItemClick($event,'create-model')"
+                            ng-class="{'active':$.$rootScope.explorerCurrentItem==='create-model'}">
+                            <i class="codicon codicon-new-file"></i> New Model
                         </a>
                     </li>
                     <!------------------------------------>
-                    <!--App Model Groups-->
+                    <!--Model Groups-->
                     <!------------------------------------>
                     <li class="exp-item exp-has-childs exp-group"
-                        ng-repeat="group in $.groups | orderBy:'Title' | filter:{GroupType:'AppModel'}"
+                        ng-repeat="group in $.groups | orderBy:'Title' | filter:{GroupType:'Model'}"
                         ng-include="'sidebarExplorerGroup.html'"></li>
                     <!------------------------------------>
-                    <!--App Model noGroup Items-->
+                    <!--Model noGroup Items-->
                     <!------------------------------------>
                     <li class="exp-item" id="{{item.ItemId}}"
-                        ng-repeat="item in $.appModels | orderBy:'Title' | filter:{Title: searchItem} | filter:{GroupId:null}">
+                        ng-repeat="item in $.models | orderBy:'Title' | filter:{Title: searchItem} | filter:{GroupId:null}">
                         <a class="exp-label"
-                            ng-click="$.onItemClick($event,'create-app-model',null,item.ItemId,item.Title)"
+                            ng-click="$.onItemClick($event,'create-model',null,item.ItemId,item.Title)"
                             ng-class="{'active':$.$rootScope.explorerCurrentItem===item.ItemId}"
                             jqyoui-draggable="{animate:true,onDrag:'$.onDrag()',onStop:'$.onStopDrag($index)'}"
                             jqyoui-options="{revert: 'invalid'}" data-drag="true" data-item="{{item.ItemId}}"
-                            data-type="AppModel">
+                            data-type="Model">
                             <i class="codicon codicon-output"></i> {{item.Title}}
                         </a>
                     </li>

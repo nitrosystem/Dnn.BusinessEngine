@@ -46,8 +46,8 @@ import { CreateScenarioController } from './pages/create-scenario/1-scenarios/cr
 import { CreateGroupController } from './pages/create-scenario/2-groups/create-group.controller';
 import { EntitiesController } from './pages/create-scenario/3-entities/entities.controller';
 import { CreateEntityController } from './pages/create-scenario/3-entities/create-entity.controller';
-import { AppModelsController } from './pages/create-scenario/4-app-models/app-models.controller';
-import { CreateAppModelController } from './pages/create-scenario/4-app-models/create-app-model.controller';
+import { ModelsController } from './pages/create-scenario/4-models/models.controller';
+import { CreateModelController } from './pages/create-scenario/4-models/create-model.controller';
 import { ServicesController } from './pages/create-scenario/5-services/services.controller';
 import { CreateServiceController } from './pages/create-scenario/5-services/create-service.controller';
 
@@ -115,8 +115,8 @@ const app = angular
     .controller('createGroupController', CreateGroupController)
     .controller('entitiesController', EntitiesController)
     .controller('createEntityController', CreateEntityController)
-    .controller('appModelsController', AppModelsController)
-    .controller('createAppModelController', CreateAppModelController)
+    .controller('modelsController', ModelsController)
+    .controller('createModelController', CreateModelController)
     .controller('servicesController', ServicesController)
     .controller('createServiceController', CreateServiceController)
     .controller('createDashboardController', CreateDashboardController)

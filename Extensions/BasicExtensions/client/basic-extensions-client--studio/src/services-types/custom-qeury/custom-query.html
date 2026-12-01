@@ -112,14 +112,14 @@
         </div>
     </div>
     <!------------------------------------>
-    <!-- Map To App Model-->
+    <!-- Map To Model-->
     <!------------------------------------>
     <div class="b-field" ng-if="$.customQueryService.ResultType>1">
-        <label class="form-label">App Model</label>
-        <select id="drpAppModelId" ng-model="$.customQueryService.AppModelId"
+        <label class="form-label">Model</label>
+        <select id="drpModelId" ng-model="$.customQueryService.ModelId"
             class="b-input form-select b-btn btn-action text-start"
-            ng-options="vm.Id as vm.ModelName for vm in $.appModels" ng-change="$.onSelectedAppModelChange()" chosen
-            inherit-select-classes="true" placeholder-text-single="'Select app model'" required>
+            ng-options="vm.Id as vm.ModelName for vm in $.models" ng-change="$.onSelectedModelChange()" chosen
+            inherit-select-classes="true" placeholder-text-single="'Select model'" required>
         </select>
     </div>
 </div>

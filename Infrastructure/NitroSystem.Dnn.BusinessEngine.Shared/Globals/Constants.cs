@@ -9,9 +9,9 @@ namespace NitroSystem.Dnn.BusinessEngine.Shared.Globals
     {
         public static readonly Dictionary<string, string> VariableTypes = new Dictionary<string, string>()
         {
-            // App Model 
-            {"AppModel","AppModel" },
-            {"AppModelList","AppModelList" },
+            // Model 
+            {"Model","Model" },
+            {"ModelList","ModelList" },
 
             // Primitive & Nullable
             { "String", "string" },

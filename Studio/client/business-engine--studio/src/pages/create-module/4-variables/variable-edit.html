@@ -18,12 +18,12 @@
                     </div>
                 </div>
                 <div class="b-field"
-                    ng-if="$.variable.VariableType==='AppModel' || $.variable.VariableType==='AppModelList'">
-                    <label class="form-label">App Model</label>
+                    ng-if="$.variable.VariableType==='Model' || $.variable.VariableType==='ModelList'">
+                    <label class="form-label">Model</label>
                     <div class="b-input-group">
-                        <select id="drpAppModel" ng-model="$.variable.AppModelId" class="b-input form-select"
-                            ng-options="vm.Id as vm.ModelName for vm in $.appModels" chosen
-                            inherit-select-classes="true" placeholder-text-single="'Select app model'" required>
+                        <select id="drpModel" ng-model="$.variable.ModelId" class="b-input form-select"
+                            ng-options="vm.Id as vm.ModelName for vm in $.models" chosen
+                            inherit-select-classes="true" placeholder-text-single="'Select model'" required>
                             <option value="">Select view model</option>
                         </select>
                         <span><i class="codicon codicon-activate-breakpoints"></i></span>
@@ -45,12 +45,12 @@
                     </div>
                 </div>
                 <div class="b-field"
-                    ng-class="{'opacity-25':$.variable.VariableType==='AppModel' || $.variable.VariableType==='AppModelList'}">
+                    ng-class="{'opacity-25':$.variable.VariableType==='Model' || $.variable.VariableType==='ModelList'}">
                     <label class="form-label">Default Value</label>
                     <div class="b-input-group">
                         <input type="text" class="b-input form-control" ng-model="$.variable.DefaultValue"
                             placeholder="Enter default value"
-                            ng-disabled="$.variable.VariableType==='AppModel' || $.variable.VariableType==='AppModelList'" />
+                            ng-disabled="$.variable.VariableType==='Model' || $.variable.VariableType==='ModelList'" />
                         <span><i class="codicon codicon-symbol-namespace"></i></span>
                     </div>
                 </div>

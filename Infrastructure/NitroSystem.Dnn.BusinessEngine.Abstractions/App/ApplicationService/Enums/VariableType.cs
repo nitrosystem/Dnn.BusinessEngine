@@ -12,10 +12,10 @@
         DateTime,
         Guid,
 
-        AppModel,
+        Model,
         Object,
 
-        AppModelList,
+        ModelList,
 
         Unknown               // Optional for uninitialized states
     }

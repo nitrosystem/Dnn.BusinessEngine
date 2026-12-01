@@ -35,7 +35,7 @@ class DataSourceServiceController {
 
     onPageLoad() {
         this.entities = this.serviceController.extensionDependency.Entities;
-        this.appModels = this.serviceController.extensionDependency.AppModels;
+        this.models = this.serviceController.extensionDependency.Models;
         this.dataSourceService = this.serviceController.extensionService ??
         {
             BaseQuery: this.baseQueryTemplate,
@@ -73,19 +73,19 @@ class DataSourceServiceController {
         this.dataSourceService.BaseQuery = this.baseQueryTemplate;
     }
 
-    onSelectedAppModelChange() {
-        this.onRefreshAppModelClick();
+    onSelectedModelChange() {
+        this.onRefreshModelClick();
     }
 
-    onRefreshAppModelClick() {
+    onRefreshModelClick() {
         const result = [];
-        const appModel = this.appModels.find(v => v.Id === this.dataSourceService.AppModelId);
-        if (!appModel) {
+        const model = this.models.find(v => v.Id === this.dataSourceService.ModelId);
+        if (!model) {
             this.dataSourceService.ModelProperties = result;
             return;
         }
 
-        appModel.Properties?.forEach(prop => {
+        model.Properties?.forEach(prop => {
             const property = {
                 Id: prop.Id,
                 PropertyName: prop.PropertyName,
@@ -247,8 +247,8 @@ class DataSourceServiceController {
                 },
                 required: true,
             },
-            AppModelId: {
-                id: 'drpAppModelId',
+            ModelId: {
+                id: 'drpModelId',
                 required: true,
             },
             ModelProperties: {

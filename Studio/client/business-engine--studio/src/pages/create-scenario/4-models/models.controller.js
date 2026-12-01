@@ -1,7 +1,7 @@
 import Swal from 'sweetalert2';
 import { GlobalUtil } from '../../../shared/utils';
 
-export class AppModelsController {
+export class ModelsController {
     constructor(
         $rootScope,
         $scope,
@@ -24,7 +24,7 @@ export class AppModelsController {
             visiblePages: 10,
             onPageClick: (e, pageIndex) => {
                 this.filter.pageIndex = pageIndex;
-                this._getAppModels();
+                this._getModels();
             }
         }
 
@@ -39,12 +39,12 @@ export class AppModelsController {
     //#region Event Methods
 
     onPageLoad() {
-        this._getAppModels(true)
+        this._getModels(true)
     }
 
     onFocusModule() {
-        this.$rootScope.explorerExpandedItems.push(...['app-models']);
-        this.$rootScope.explorerCurrentItem = 'app-models';
+        this.$rootScope.explorerExpandedItems.push(...['models']);
+        this.$rootScope.explorerCurrentItem = 'models';
     }
 
     onBoxModeClick() {
@@ -64,27 +64,27 @@ export class AppModelsController {
         this.entities=null;
         this.filter.filtered = true;
         this.filter.pageIndex = 1;
-        this._getAppModels(true);
+        this._getModels(true);
     }
 
     onClearFilterClick() {
         this.filter = { pageIndex: 1, pageSize: 10 };
-        this._getAppModels(true);
+        this._getModels(true);
     }
 
-    onAddAppModelClick() {
-        this.$scope.$emit('onGotoPage', { page: 'create-app-model' });
+    onAddModelClick() {
+        this.$scope.$emit('onGotoPage', { page: 'create-model' });
     }
 
-    onEditAppModelClick(id, title) {
+    onEditModelClick(id, title) {
         this.$scope.$emit('onGotoPage', {
-            page: 'create-app-model',
+            page: 'create-model',
             id: id,
             title: title,
         });
     }
 
-    onDeleteAppModelClick(id, $index) {
+    onDeleteModelClick(id, $index) {
         let timerInterval;
         Swal.fire({
             title: 'Are you sure?',
@@ -108,16 +108,16 @@ export class AppModelsController {
             }
         }).then((result) => {
             if (result.isConfirmed) {
-                this.running = 'delete-appModels';
+                this.running = 'delete-models';
                 this.awaitAction = {
-                    title: 'Delete AppModel',
-                    subtitle: 'Just a moment for deleting App Model...',
+                    title: 'Delete Model',
+                    subtitle: 'Just a moment for deleting Model...',
                 };
 
-                this.apiService.post('Studio', 'DeleteAppModel', { Id: id }).then((data) => {
+                this.apiService.post('Studio', 'DeleteModel', { Id: id }).then((data) => {
                     if (data) {
-                        this.notifyService.info('AppModel has been deleted successfully.');
-                        this.appModels.splice($index, 1);
+                        this.notifyService.info('Model has been deleted successfully.');
+                        this.models.splice($index, 1);
                         this.$rootScope.refreshSidebarExplorerItems();
                     }
 
@@ -144,14 +144,14 @@ export class AppModelsController {
 
     //#region Private Methods
 
-    _getAppModels(reinitPagination) {
-        this.running = 'get-app-models';
+    _getModels(reinitPagination) {
+        this.running = 'get-models';
         this.awaitAction = {
-            title: 'Loading App Models',
+            title: 'Loading Models',
             subtitle: 'Just a moment for loading view models...',
         };
 
-        this.apiService.get('Studio', 'GetAppModels', {
+        this.apiService.get('Studio', 'GetModels', {
             scenarioId: this.baseOptions.scenarioId,
             pageIndex: this.filter.pageIndex,
             pageSize: this.filter.pageSize,
@@ -159,7 +159,7 @@ export class AppModelsController {
             modelType: this.filter.modelType,
             sortBy: this.filter.sortBy
         }).then((data) => {
-            this.appModels = data.AppModels;
+            this.models = data.Models;
 
             this.paging.totalPages = data.Page.PageCount;
             if (reinitPagination)

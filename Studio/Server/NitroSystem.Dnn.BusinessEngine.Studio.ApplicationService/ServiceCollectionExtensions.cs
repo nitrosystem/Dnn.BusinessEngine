@@ -8,7 +8,7 @@ using NitroSystem.Dnn.BusinessEngine.Core.ImportExport.Enums;
 using NitroSystem.Dnn.BusinessEngine.Core.ImportExport.Export;
 using NitroSystem.Dnn.BusinessEngine.Core.ImportExport.Import;
 using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Action;
-using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.AppModel;
+using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Model;
 using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.BackgroundJobs;
 using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Base;
 using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Dashboard;
@@ -33,7 +33,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService
             services.AddScoped<ITemplateService, TemplateService>();
             services.AddScoped<IBaseService, BaseService>();
             services.AddScoped<IEntityService, EntityService>();
-            services.AddScoped<IAppModelService, AppModelService>();
+            services.AddScoped<IModelService, ModelService>();
             services.AddScoped<IServiceFactory, ServiceFactory>();
             services.AddScoped<IDefinedListService, DefinedListService>();
             services.AddScoped<IDashboardService, DashboardService>();
@@ -45,7 +45,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService
 
             services.AddScoped<BaseService>();
             services.AddScoped<EntityService>();
-            services.AddScoped<AppModelService>();
+            services.AddScoped<ModelService>();
             services.AddScoped<ServiceFactory>();
             services.AddScoped<DefinedListService>();
             services.AddScoped<DashboardService>();
@@ -58,7 +58,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService
             services.AddScoped<BuildModuleJob>();
 
             ActionMappingProfile.Register();
-            AppModelMappingProfile.Register();
+            ModelMappingProfile.Register();
             BaseMappingProfile.Register();
             DashboardMappingProfile.Register();
             EntityMappingProfile.Register();

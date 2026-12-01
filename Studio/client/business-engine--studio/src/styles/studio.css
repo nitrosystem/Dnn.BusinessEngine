@@ -830,6 +830,15 @@ li.extension-type.skin-extensions>i {
   background-color: #094771;
 }
 
+/* DSL Editor: Let the menu pop out */
+[dsl-editor] { overflow: visible !important; }
+
+/* Menu above the subsequent elements */
+[dsl-editor] { position: relative; z-index: 20; }
+.monaco-editor .suggest-widget,
+.monaco-editor .monaco-hover,
+.monaco-editor .parameter-hints-widget { z-index: 1000 !important; }
+
 
 /* ============================================= */
 /* 1920px and above (Full HD) */

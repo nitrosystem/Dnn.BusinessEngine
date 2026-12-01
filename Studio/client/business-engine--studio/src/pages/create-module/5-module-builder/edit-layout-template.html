@@ -26,16 +26,13 @@
         <div class="tab-content p-0 mb-0">
             <div class="tab-pane fade show" id="preloader{{$.module.ModuleId}}" role="tabpanel"
                 aria-labelledby="preloader-tab{{$.module.ModuleId}}">
-                <div html-editor ng-model="$.module.PreloadingTemplate"
-                    data-source="['fields','form','_b','variables','actionParams']" data-language="html"
-                    data-height="450px" required>
+                <div html-editor ng-model="$.module.PreloadingTemplate" data-language="html" data-height="450px"
+                    required>
                 </div>
             </div>
             <div class="tab-pane fade show active" id="html{{$.module.ModuleId}}" role="tabpanel"
                 aria-labelledby="html-tab{{$.module.ModuleId}}">
-                <div html-editor ng-model="$.module.LayoutTemplate"
-                    data-source="['fields','form','_b','variables','actionParams']" data-language="html"
-                    data-height="450px" required>
+                <div html-editor ng-model="$.module.LayoutTemplate" data-language="html" data-height="450px" required>
                 </div>
             </div>
             <div class="tab-pane fade" id="css{{$.module.ModuleId}}" role="tabpanel"

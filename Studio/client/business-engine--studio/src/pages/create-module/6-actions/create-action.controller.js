@@ -445,7 +445,7 @@ export class CreateModuleCreateActionController {
                 return acc;
             }, {});
 
-            if (variable.VariableType === 'AppModelList') {
+            if (variable.VariableType === 'ModelList') {
                 this.suggestions[variable.VariableName] = [baseObject];
             } else {
                 this.suggestions[variable.VariableName] = baseObject;

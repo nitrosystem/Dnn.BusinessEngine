@@ -1,6 +1,6 @@
 ﻿namespace NitroSystem.Dnn.BusinessEngine.Abstractions.Shared.Enums
 {
-    public enum AppModelType
+    public enum ModelType
     {
         None = 0,
         ViewModel = 1,

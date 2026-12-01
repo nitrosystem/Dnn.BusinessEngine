@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace NitroSystem.Dnn.BusinessEngine.Abstractions.Studio.ApplicationService.ViewModels.AppModel
+namespace NitroSystem.Dnn.BusinessEngine.Abstractions.Studio.ApplicationService.ViewModels.Model
 {
-    public class AppModelPropertyViewModel
+    public class ModelPropertyViewModel
     {
         public Guid Id { get; set; }
-        public Guid AppModelId { get; set; }
+        public Guid ModelId { get; set; }
         public string PropertyName { get; set; }
         public string PropertyType { get; set; }
         public int ViewOrder { get; set; }

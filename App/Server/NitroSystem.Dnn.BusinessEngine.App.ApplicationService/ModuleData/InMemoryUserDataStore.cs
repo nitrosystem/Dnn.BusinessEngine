@@ -97,20 +97,20 @@ namespace NitroSystem.Dnn.BusinessEngine.App.ApplicationService.ModuleData
 
                 Type type = null;
 
-                if (variable.VariableType == "AppModel" && value != null && value.GetType() == typeof(JObject))
+                if (variable.VariableType == "Model" && value != null && value.GetType() == typeof(JObject))
                 {
                     type = _typeLoaderFactory.GetTypeFromAssembly(variable.ModelTypeRelativePath, variable.ModelTypeFullName);
                     var json = incomingData[variable.VariableName].ToString();
                     value = Newtonsoft.Json.JsonConvert.DeserializeObject(json, type);
                 }
-                else if (variable.VariableType == "AppModelList" && value != null && value.GetType() == typeof(JArray))
+                else if (variable.VariableType == "ModelList" && value != null && value.GetType() == typeof(JArray))
                 {
                     type = _typeLoaderFactory.GetTypeFromAssembly(variable.ModelTypeRelativePath, variable.ModelTypeFullName);
                     var listType = typeof(List<>).MakeGenericType(type);
                     var json = incomingData[variable.VariableName].ToString();
                     value = Newtonsoft.Json.JsonConvert.DeserializeObject(json, listType);
                 }
-                else if (variable.VariableType != "AppModel" && variable.VariableType != "AppModelList" && value != null)
+                else if (variable.VariableType != "Model" && variable.VariableType != "ModelList" && value != null)
                 {
                     type = TypeHelper.ResolveType(variable.VariableType);
                     value = TypeHelper.ConvertValue(value, type);
@@ -145,14 +145,14 @@ namespace NitroSystem.Dnn.BusinessEngine.App.ApplicationService.ModuleData
                 var variables = await _moduleVariableService.GetVariablesAsync(moduleId, ModuleVariableScope.Global, ModuleVariableScope.ServerSide);
                 foreach (var variable in variables)
                 {
-                    if (variable.VariableType == "AppModel")
+                    if (variable.VariableType == "Model")
                     {
                         var type = _typeLoaderFactory.GetTypeFromAssembly(variable.ModelTypeRelativePath, variable.ModelTypeFullName);
                         var instance = Activator.CreateInstance(type);
 
                         moduleData[variable.VariableName] = instance;
                     }
-                    else if (variable.VariableType == "AppModelList")
+                    else if (variable.VariableType == "ModelList")
                     {
                         var type = _typeLoaderFactory.GetTypeFromAssembly(variable.ModelTypeRelativePath, variable.ModelTypeFullName);
                         var listType = typeof(List<>).MakeGenericType(type);

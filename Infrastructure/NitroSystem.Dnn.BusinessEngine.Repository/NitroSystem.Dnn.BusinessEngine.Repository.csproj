@@ -49,8 +49,8 @@
     <Compile Include="Action\ActionParamRepository.cs" />
     <Compile Include="Action\ActionTypeRepository.cs" />
     <Compile Include="Action\ActionRepository.cs" />
-    <Compile Include="AppModel\AppModelPropertyRepository.cs" />
-    <Compile Include="AppModel\AppModelRepository.cs" />
+    <Compile Include="Model\ModelPropertyRepository.cs" />
+    <Compile Include="Model\ModelRepository.cs" />
     <Compile Include="Base\ScenarioRepository.cs" />
     <Compile Include="Base\GroupRepository.cs" />
     <Compile Include="Library\LibraryRepository.cs" />

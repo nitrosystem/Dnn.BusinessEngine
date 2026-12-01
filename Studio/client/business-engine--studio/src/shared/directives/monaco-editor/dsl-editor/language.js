@@ -12,16 +12,17 @@
 import * as monaco from 'monaco-editor/esm/vs/editor/editor.api.js';
 
 import { getBuiltinFunctions, getSuggestionsForModel, isRegistered, markAsRegistered } from './registry';
-import { registerDSLFormatter } from './formatter';
+import { registerDSLFormatter, analyzeLine } from './formatter';
 
 // ─── Constants ───
 const LANGUAGE_ID = 'myDSL';
 const THEME_ID = 'myDSLThemePro';
 
 // Language keywords
+// (`begin/end/and/or` are legacy aliases: they still run on the server,
+//  but the editor no longer highlights or suggests them)
 const KEYWORDS = [
-    'if', 'else', 'begin', 'end',
-    'and', 'or', 'not',
+    'if', 'else',
     'true', 'false', 'null',
 ];
 
@@ -37,8 +38,8 @@ const BUILTIN_FUNCTIONS = [
 // Operators
 const OPERATORS = [
     '==', '!=', '>=', '<=', '>', '<',
-    '=', '+', '-', '*', '/',
-    '!', '&&', '||',
+    '=', '+', '-', '*', '/', '%',
+    '!', '&&', '||', '??', '?', ':',
 ];
 
 // Lookup sets for O(1) membership checks
@@ -87,12 +88,8 @@ const monarchTokensProvider = {
             [/"/, 'string.quote', '@string_double'],
             [/'/, 'string.quote', '@string_single'],
             // ═══ Operators ═══
-            [/@symbols/, {
-                cases: {
-                    '@operators': 'operator',
-                    '@default': 'delimiter',
-                },
-            }],
+            // Matched one operator at a time, so `x=-1` is `=` and `-`
+            [/\?\?|==|!=|>=|<=|&&|\|\||[=<>!+\-*\/%?:]/, 'operator'],
             // ═══ Brackets & delimiters ═══
             [/[{}()\[\]]/, 'bracket'],
             [/[,;]/, 'delimiter'],
@@ -296,8 +293,8 @@ const completionProvider = {
 
         // 2. Language keywords
         const keywordSnippets = {
-            'if': 'if ${1:condition}\nbegin\n\t$0\nend',
-            'begin': 'begin\n\t$0\nend',
+            'if': 'if (${1:condition})\n{\n\t$0\n}',
+            'else': 'else\n{\n\t$0\n}',
         };
 
         for (const kw of KEYWORDS) {
@@ -423,13 +420,8 @@ function buildChildSuggestions(children, parentName, range) {
 
 // ─── Hover Provider ───
 const KEYWORD_HELP = {
-    'if': '🔑 **if** — Conditional branch. If the condition holds, the `begin...end` block runs.',
+    'if': '🔑 **if** — Conditional branch. If the condition holds, the `{ ... }` block runs.',
     'else': '🔑 **else** — Alternative block executed when the condition is false.',
-    'begin': '🔑 **begin** — Start of a code block.',
-    'end': '🔑 **end** — End of a code block.',
-    'and': '🔑 **and** — Logical AND operator.',
-    'or': '🔑 **or** — Logical OR operator.',
-    'not': '🔑 **not** — Logical NOT operator.',
     'true': '✅ **true** — Boolean true value.',
     'false': '❌ **false** — Boolean false value.',
     'null': '⬜ **null** — Null (empty) value.',
@@ -495,22 +487,34 @@ const hoverProvider = {
 };
 
 // ─── Folding Provider ───
+// Folds `{ ... }` blocks. Braces inside strings/comments are ignored.
+// With the Allman style (`{` alone on its line) the fold starts on the
+// line above, so `if (...)` stays visible and `}` stays visible.
 const foldingProvider = {
     provideFoldingRanges(model) {
         const ranges = [];
         const lineCount = model.getLineCount();
         const stack = [];
+        let inBlockComment = false;
         for (let i = 1; i <= lineCount; i++) {
-            const text = model.getLineContent(i).trim().toLowerCase();
-            if (text === 'begin') {
-                stack.push(i);
-            } else if (text === 'end' && stack.length > 0) {
-                const start = stack.pop();
-                ranges.push({
-                    start,
-                    end: i,
-                    kind: monaco.languages.FoldingRangeKind.Region,
-                });
+            const text = model.getLineContent(i);
+            const info = analyzeLine(text, inBlockComment);
+            inBlockComment = info.inBlockComment;
+
+            for (const brace of info.braces) {
+                if (brace === '{') {
+                    const alone = text.trim() === '{' && i > 1;
+                    stack.push(alone ? i - 1 : i);
+                } else if (stack.length > 0) {
+                    const start = stack.pop();
+                    if (i - 1 > start) {
+                        ranges.push({
+                            start,
+                            end: i - 1,
+                            kind: monaco.languages.FoldingRangeKind.Region,
+                        });
+                    }
+                }
             }
         }
 

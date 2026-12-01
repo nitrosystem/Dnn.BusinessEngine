@@ -22,7 +22,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Engine.TypeBuilder.Middlewares
 
             var outputPath = context.Get<string>("OutputDirectory");
             var relativePath = context.Get<string>("OutputRelativePath");
-            var nameSpace = $"NitroSystem.Dnn.BusinessEngine.AppModels.{request.ScenarioName}";
+            var nameSpace = $"NitroSystem.Dnn.BusinessEngine.Models.{request.ScenarioName}";
             var typeFullName = $"{nameSpace}.{request.ModelName}";
             var assembly = $@"{outputPath}\{typeFullName}.b";
 

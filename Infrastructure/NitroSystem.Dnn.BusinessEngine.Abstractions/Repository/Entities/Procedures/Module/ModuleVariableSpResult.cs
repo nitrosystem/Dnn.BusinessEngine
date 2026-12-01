@@ -5,7 +5,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Proced
     public class ModuleVariableSpResult
     {
         public Guid Id { get; set; }
-        public Guid? AppModelId { get; set; }
+        public Guid? ModelId { get; set; }
         public string VariableType { get; set; }
         public string VariableName { get; set; }
         public string DefaultValue { get; set; }

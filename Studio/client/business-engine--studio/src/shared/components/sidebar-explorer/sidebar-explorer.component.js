@@ -153,7 +153,7 @@ class SidebarExplorerController {
         const items = this.$rootScope?.explorerItems ?? [];
         const {
             Entity = [],
-            AppModel = [],
+            Model = [],
             Service = [],
             Dashboard = [],
             Module = [] } = items.reduce((acc, item) => {
@@ -163,7 +163,7 @@ class SidebarExplorerController {
             }, {});
 
         this.entities = Entity;
-        this.appModels = AppModel;
+        this.models = Model;
         this.services = Service;
         this.dashboards = Dashboard;
         this.modules = Module.sort((a, b) => a.Title.localeCompare(b.Title));
@@ -200,8 +200,8 @@ class SidebarExplorerController {
         switch (moduleType) {
             case 'Entity':
                 return 'create-entity';
-            case 'AppModel':
-                return 'create-app-model';
+            case 'Model':
+                return 'create-model';
             case 'Service':
                 return 'create-service';
             default:

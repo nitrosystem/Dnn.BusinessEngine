@@ -69,7 +69,7 @@ module.exports = (env) => {
                 ignoreOrder: true,
             }),
             new MonacoWebpackPlugin({
-                languages: ['html', 'css', 'js', 'typescript', 'sql']
+                languages: ['html', 'css', 'sql']
             }),
             new webpack.ProvidePlugin({
                 $: 'jquery',

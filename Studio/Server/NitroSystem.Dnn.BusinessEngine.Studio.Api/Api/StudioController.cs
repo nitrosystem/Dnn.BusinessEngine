@@ -16,7 +16,7 @@ using NitroSystem.Dnn.BusinessEngine.Abstractions.Shared.Enums;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Shared.Models;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Core.Contracts;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Studio.ApplicationService.Contracts;
-using NitroSystem.Dnn.BusinessEngine.Abstractions.Studio.ApplicationService.ViewModels.AppModel;
+using NitroSystem.Dnn.BusinessEngine.Abstractions.Studio.ApplicationService.ViewModels.Model;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Studio.ApplicationService.ViewModels.Base;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Studio.ApplicationService.ViewModels.DefinedList;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Studio.ApplicationService.ViewModels.Entity;
@@ -39,7 +39,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
         private readonly ICacheService _cacheService;
         private readonly IBaseService _baseService;
         private readonly IEntityService _entityService;
-        private readonly IAppModelService _appModelServices;
+        private readonly IModelService _modelServices;
         private readonly IServiceFactory _serviceFactory;
         private readonly IDefinedListService _definedListService;
         private readonly IModuleService _moduleService;
@@ -51,7 +51,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
             ICacheService cacheService,
             IBaseService baseService,
             IEntityService entityService,
-            IAppModelService appModelService,
+            IModelService modelService,
             IServiceFactory serviceFactory,
             IDefinedListService definedListService,
             IModuleService moduleService,
@@ -62,7 +62,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
             _cacheService = cacheService;
             _baseService = baseService;
             _entityService = entityService;
-            _appModelServices = appModelService;
+            _modelServices = modelService;
             _serviceFactory = serviceFactory;
             _definedListService = definedListService;
             _moduleService = moduleService;
@@ -148,8 +148,8 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
                     case "Entity":
                         await _entityService.UpdateEntityGroupAsync(item.GroupId, item.ItemId);
                         break;
-                    case "AppModel":
-                        await _appModelServices.UpdateAppMopdelGroupAsync(item.GroupId, item.ItemId);
+                    case "Model":
+                        await _modelServices.UpdateAppMopdelGroupAsync(item.GroupId, item.ItemId);
                         break;
                     case "Service":
                         await _serviceFactory.UpdateGroupColumnAsync(item.GroupId, item.ItemId);
@@ -380,22 +380,22 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
 
         #endregion
 
-        #region App Models
+        #region Models
 
         [HttpGet]
-        public async Task<HttpResponseMessage> GetAppModels(Guid scenarioId,
+        public async Task<HttpResponseMessage> GetModels(Guid scenarioId,
             int pageIndex,
             int pageSize,
             string searchText = null,
-            AppModelType? modelType = null,
+            ModelType? modelType = null,
             string sortBy = "ViewOrder")
         {
             try
             {
-                var results = await _appModelServices.GetAppModelsViewModelAsync(scenarioId, pageIndex, pageSize, searchText, modelType, sortBy);
+                var results = await _modelServices.GetModelsViewModelAsync(scenarioId, pageIndex, pageSize, searchText, modelType, sortBy);
                 return Request.CreateResponse(HttpStatusCode.OK, new
                 {
-                    AppModels = results.Items,
+                    Models = results.Items,
                     Page = new PagingInfo(results.TotalCount, pageSize, pageIndex)
                 });
             }
@@ -406,22 +406,22 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
         }
 
         [HttpGet]
-        public async Task<HttpResponseMessage> GetAppModel(Guid scenarioId, Guid? appModelId = null)
+        public async Task<HttpResponseMessage> GetModel(Guid scenarioId, Guid? modelId = null)
         {
             try
             {
                 var entities = await _entityService.GetEntitiesListItemAsync(scenarioId, "Title");
-                var appModel = appModelId.HasValue
-                    ? await _appModelServices.GetAppModelViewModelAsync(appModelId.Value)
+                var model = modelId.HasValue
+                    ? await _modelServices.GetModelViewModelAsync(modelId.Value)
                     : null;
                 var propertyTypes = Constants.VariableTypes
-                    .Where(vt => vt.Key != "AppModel" && vt.Key != "AppModelList")
+                    .Where(vt => vt.Key != "Model" && vt.Key != "ModelList")
                     .Select(vt => new { Text = vt.Key, Value = vt.Value });
 
                 return Request.CreateResponse(HttpStatusCode.OK, new
                 {
                     Entities = entities,
-                    AppModel = appModel,
+                    Model = model,
                     PropertyTypes = propertyTypes,
                 });
             }
@@ -433,14 +433,14 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<HttpResponseMessage> SaveAppModel(AppModelViewModel appModel)
+        public async Task<HttpResponseMessage> SaveModel(ModelViewModel model)
         {
             try
             {
                 string relativePath = PortalSettings.HomeSystemDirectory + @"business-engine/";
-                appModel.Id = await _appModelServices.CreateAppModelAsync(appModel, relativePath, _basePath);
+                model.Id = await _modelServices.CreateModelAsync(model, relativePath, _basePath);
 
-                return Request.CreateResponse(HttpStatusCode.OK, appModel);
+                return Request.CreateResponse(HttpStatusCode.OK, model);
             }
             catch (Exception ex)
             {
@@ -450,11 +450,11 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<HttpResponseMessage> DeleteAppModel(GuidInfo postData)
+        public async Task<HttpResponseMessage> DeleteModel(GuidInfo postData)
         {
             try
             {
-                var isDeleted = await _appModelServices.DeleteAppModelAsync(postData.Id);
+                var isDeleted = await _modelServices.DeleteModelAsync(postData.Id);
                 return Request.CreateResponse(HttpStatusCode.OK, isDeleted);
             }
             catch (Exception ex)

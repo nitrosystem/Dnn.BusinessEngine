@@ -5,7 +5,7 @@ using NitroSystem.Dnn.BusinessEngine.Abstractions.ORM.Contracts;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Shared.Enums;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.Module;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Tables.Module;
-using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Tables.AppModel;
+using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Tables.Model;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Procedures.Module;
 
 namespace NitroSystem.Dnn.BusinessEngine.Repository.Module
@@ -59,12 +59,12 @@ namespace NitroSystem.Dnn.BusinessEngine.Repository.Module
 
         #region Stored Procedures
 
-        public async Task<(IReadOnlyList<ModuleVariableSpResult> Variables, IReadOnlyList<AppModelPropertyInfo> Properties)> GetsAsync(
+        public async Task<(IReadOnlyList<ModuleVariableSpResult> Variables, IReadOnlyList<ModelPropertyInfo> Properties)> GetsAsync(
             Guid moduleId,
             ModuleVariableScope fromScope,
             ModuleVariableScope toScope)
         {
-            return await _sql.ExecuteStoredProcedureMultipleAsync<ModuleVariableSpResult, AppModelPropertyInfo>(
+            return await _sql.ExecuteStoredProcedureMultipleAsync<ModuleVariableSpResult, ModelPropertyInfo>(
                 "dbo.BusinessEngine_App_GetModuleVariables", "BE_Modules_Variables_App_",
                     new
                     {

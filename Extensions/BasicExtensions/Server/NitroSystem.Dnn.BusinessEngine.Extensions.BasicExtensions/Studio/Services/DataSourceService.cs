@@ -25,17 +25,17 @@ namespace NitroSystem.Dnn.BusinessEngine.Extensions.BasicExtensions.Studio.Servi
         private readonly IUnitOfWork _unitOfWork;
         private readonly ISql _sql;
         private readonly IEntityService _entityService;
-        private readonly IAppModelService _appModelService;
+        private readonly IModelService _modelService;
 
         public DataSourceService(
             IUnitOfWork unitOfWork,
             ISql sql,
             IEntityService entityService,
-            IAppModelService appModelService)
+            IModelService modelService)
         {
             _unitOfWork = unitOfWork;
             _entityService = entityService;
-            _appModelService = appModelService;
+            _modelService = modelService;
             _sql = sql;
         }
 
@@ -52,12 +52,12 @@ namespace NitroSystem.Dnn.BusinessEngine.Extensions.BasicExtensions.Studio.Servi
         public async Task<IDictionary<string, object>> GetDependencyList(Guid scenarioId)
         {
             var entities = await _entityService.GetEntitiesListItemAsync(scenarioId, "EntityName");
-            var appModels = await _appModelService.GetAppModelsListItemAsync(scenarioId, "ModelName");
+            var models = await _modelService.GetModelsListItemAsync(scenarioId, "ModelName");
 
             return new Dictionary<string, object>
             {
                 { "Entities", entities },
-                { "AppModels", appModels},
+                { "Models", models},
             };
         }
 

@@ -401,7 +401,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Engine.BuildModule.Services
                 var conditionDsl = @"
                 if {condition}
                 {
-                    _IsTrue = true
+                    _IsTrue = true;
                 }".Replace("{condition}", condition);
 
                 var dic = new ConcurrentDictionary<string, object>();
@@ -433,7 +433,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Engine.BuildModule.Services
                 var conditionDsl = @"
                 if {condition}
                 {
-                    _IsTrue = true
+                    _IsTrue = true;
                 }".Replace("{condition}", condition);
 
                 var dic = new ConcurrentDictionary<string, object>();

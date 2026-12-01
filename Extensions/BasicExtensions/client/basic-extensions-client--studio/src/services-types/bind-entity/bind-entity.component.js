@@ -41,7 +41,7 @@ class BindEntityServiceController {
 
     onPageLoad() {
         this.entities = this.serviceController.extensionDependency.Entities;
-        this.appModels = this.serviceController.extensionDependency.AppModels;
+        this.models = this.serviceController.extensionDependency.Models;
         this.bindEntityService = this.serviceController.extensionService ??
         {
             BaseQuery: this.baseQueryTemplate,
@@ -56,7 +56,7 @@ class BindEntityServiceController {
         if (this.bindEntityService.Id) {
             this.bindEntityService.BaseQuery = this.bindEntityService.BaseQuery || this.baseQueryTemplate;
             this.onSelectedEntityChange();
-            this.onRefreshAppModelClick();
+            this.onRefreshModelClick();
         }
 
         this._setForm();
@@ -74,15 +74,15 @@ class BindEntityServiceController {
         }
     }
 
-    onSelectedAppModelChange() {
-        this.onRefreshAppModelClick();
+    onSelectedModelChange() {
+        this.onRefreshModelClick();
     }
 
-    onRefreshAppModelClick() {
+    onRefreshModelClick() {
         const result = [];
-        const appModel = this.appModels.find(v => v.Id === this.bindEntityService.AppModelId);
-        if (appModel) {
-            appModel.Properties?.forEach(modelProp => {
+        const model = this.models.find(v => v.Id === this.bindEntityService.ModelId);
+        if (model) {
+            model.Properties?.forEach(modelProp => {
                 const property = {
                     Id: modelProp.Id,
                     PropertyName: modelProp.PropertyName,

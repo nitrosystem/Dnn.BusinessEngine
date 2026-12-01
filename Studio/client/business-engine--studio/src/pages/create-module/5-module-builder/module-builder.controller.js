@@ -1289,7 +1289,7 @@ export class CreateModuleModuleBuilderController {
                 return acc;
             }, {});
 
-            if (variable.VariableType === 'AppModelList') {
+            if (variable.VariableType === 'ModelList') {
                 suggestions[variable.VariableName] = [baseObject];
             } else {
                 suggestions[variable.VariableName] = baseObject;
@@ -1300,7 +1300,7 @@ export class CreateModuleModuleBuilderController {
         this.suggestions = suggestions;
         this.variablesAsFieldValueProperty = variablesAsFieldValueProperty;
         this.variablesAsDataSource = variables.filter(v =>
-            v.Scope !== 'ServerSide' && (v.VariableType === 'AppModelList' || v.VariableType === 'object')
+            v.Scope !== 'ServerSide' && (v.VariableType === 'ModelList' || v.VariableType === 'object')
         );
 
         for (const field of this.fields) {

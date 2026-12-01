@@ -2,7 +2,7 @@ import Swal from 'sweetalert2';
 import { GlobalHelper, UrlHelper } from '../../../shared/helpers';
 import { GlobalUtil } from '../../../shared/utils';
 
-export class CreateAppModelController {
+export class CreateModelController {
     constructor(
         $rootScope,
         $scope,
@@ -39,19 +39,19 @@ export class CreateAppModelController {
         const id = UrlHelper.getParameterByName('id');
         const scenarioId = this.baseOptions.scenarioId;
 
-        this.running = 'get-appModel';
+        this.running = 'get-model';
         this.awaitAction = {
-            title: 'Loading AppModel',
+            title: 'Loading Model',
             subtitle: 'Just a moment for loading view model...',
         };
 
-        this.apiService.get('Studio', 'GetAppModel', { scenarioId, appModelId: id }).then((data) => {
+        this.apiService.get('Studio', 'GetModel', { scenarioId, modelId: id }).then((data) => {
             this.entities = data.Entities;
-            this.appModel = data.AppModel;
+            this.model = data.Model;
             this.propertyTypes = data.PropertyTypes;
 
-            if (!this.appModel) {
-                this.appModel = {
+            if (!this.model) {
+                this.model = {
                     ScenarioId: this.baseOptions.scenarioId,
                     Properties: [],
                     Settings: {
@@ -59,24 +59,24 @@ export class CreateAppModelController {
                     }
                 };
             } else {
-                if (!this.appModel.Settings.BaseName) {
-                    const words = this._splitNameByKeywords(this.appModel.ModelName, this._modelTypes);
-                    this.appModel.Settings.BaseName = words[0];
-                    if (words.length > 1) this.appModel.Settings.Postfix = words[1];
+                if (!this.model.Settings.BaseName) {
+                    const words = this._splitNameByKeywords(this.model.ModelName, this._modelTypes);
+                    this.model.Settings.BaseName = words[0];
+                    if (words.length > 1) this.model.Settings.Postfix = words[1];
                 }
 
                 this.$scope.$emit('onUpdateCurrentTab', {
-                    id: this.appModel.Id,
-                    title: this.appModel.ModelName,
+                    id: this.model.Id,
+                    title: this.model.ModelName,
                 });
             }
 
             this.selectedEntities = [];
-            this.appModel.Settings.SelectedEntities = this.appModel.Settings.SelectedEntities ?? [];
+            this.model.Settings.SelectedEntities = this.model.Settings.SelectedEntities ?? [];
 
-            const selectedEntityIds = new Set(this.appModel.Settings.SelectedEntities);
+            const selectedEntityIds = new Set(this.model.Settings.SelectedEntities);
             const propertyMap = new Map(
-                this.appModel.Properties.map(p => [p.Settings.ColumnId, p])
+                this.model.Properties.map(p => [p.Settings.ColumnId, p])
             );
 
             for (const entity of this.entities) {
@@ -116,18 +116,18 @@ export class CreateAppModelController {
             title: 'Module Builder',
         });
 
-        this.$rootScope.explorerExpandedItems.push(...['app-models', 'create-app-model']);
-        this.$rootScope.explorerCurrentItem = !this.appModel || !this.appModel.Id ?
-            'create-app-model' :
-            this.appModel.Id;
+        this.$rootScope.explorerExpandedItems.push(...['models', 'create-model']);
+        this.$rootScope.explorerCurrentItem = !this.model || !this.model.Id ?
+            'create-model' :
+            this.model.Id;
     }
 
     onSetValidNameClick() {
-        this.appModel.Settings.BaseName = GlobalHelper.normalizeName(this.appModel.Settings.BaseName);
-        if (this.appModel.Settings.Postfix)
-            this.appModel.Settings.Postfix = GlobalHelper.normalizeName(this.appModel.Settings.Postfix);
+        this.model.Settings.BaseName = GlobalHelper.normalizeName(this.model.Settings.BaseName);
+        if (this.model.Settings.Postfix)
+            this.model.Settings.Postfix = GlobalHelper.normalizeName(this.model.Settings.Postfix);
 
-        this.appModel.ModelName = this.appModel.Settings.BaseName + this.appModel.Settings.Postfix;
+        this.model.ModelName = this.model.Settings.BaseName + this.model.Settings.Postfix;
     }
 
     onToggleSelectedEntityClick(entity) {
@@ -143,25 +143,25 @@ export class CreateAppModelController {
             }
         }
 
-        const isExists = this.appModel.Settings.SelectedEntities.includes(entity.Id);
-        this.appModel.Settings.SelectedEntities = isExists
-            ? this.appModel.Settings.SelectedEntities = this.appModel.Settings.SelectedEntities.filter(id => id !== entity.Id)
-            : this.appModel.Settings.SelectedEntities.concat(entity.Id);
+        const isExists = this.model.Settings.SelectedEntities.includes(entity.Id);
+        this.model.Settings.SelectedEntities = isExists
+            ? this.model.Settings.SelectedEntities = this.model.Settings.SelectedEntities.filter(id => id !== entity.Id)
+            : this.model.Settings.SelectedEntities.concat(entity.Id);
 
         this._buildSelectedEntities();
     }
 
     onToggleEntityColumnChange(column) {
         if (!column.isSelected)
-            this.appModel.Properties =
-                this.appModel.Properties.filter(p => p.Settings?.ColumnId !== column.Id);
+            this.model.Properties =
+                this.model.Properties.filter(p => p.Settings?.ColumnId !== column.Id);
         else {
             const sqlType = column.ColumnType;
 
             const normalized = sqlType.trim().toLowerCase().replace(/\(.*\)/, '');
             const match = this.sqlConstants.sqlTypeMap.find(t => t.sql.test(normalized));
-            const maxOrder = this.appModel.Properties.length
-                ? Math.max(...this.appModel.Properties.map(p => p.ViewOrder || 0)) + 1
+            const maxOrder = this.model.Properties.length
+                ? Math.max(...this.model.Properties.map(p => p.ViewOrder || 0)) + 1
                 : 0;
             const prop = {
                 PropertyName: column.ColumnName,
@@ -172,36 +172,36 @@ export class CreateAppModelController {
                 }
             }
 
-            this.appModel.Properties.push(prop);
+            this.model.Properties.push(prop);
         }
 
         this._setSelectedEntitiesWidgetHeight();
     }
 
     onModelBaseNameChange() {
-        this.appModel.ModelName = this.appModel.Settings.BaseName + this.appModel.Settings.Postfix;
+        this.model.ModelName = this.model.Settings.BaseName + this.model.Settings.Postfix;
     }
 
     onChangeModelTypeClick(modelType) {
-        this.appModel.ModelType = modelType;
+        this.model.ModelType = modelType;
 
-        if (!this.appModel.Settings.PostfixModified) {
-            this.appModel.ModelName = this.appModel.Settings.BaseName + this.appModel.Settings.Postfix;
-            this.appModel.Settings.Postfix = this._getModuleTypeText(modelType);
+        if (!this.model.Settings.PostfixModified) {
+            this.model.ModelName = this.model.Settings.BaseName + this.model.Settings.Postfix;
+            this.model.Settings.Postfix = this._getModuleTypeText(modelType);
         }
     }
 
     onAddPropertyClick() {
-        const maxOrder = this.appModel.Properties.length
-            ? Math.max(...this.appModel.Properties.map(p => p.ViewOrder || 0))
+        const maxOrder = this.model.Properties.length
+            ? Math.max(...this.model.Properties.map(p => p.ViewOrder || 0))
             : 1;
         const property = { ViewOrder: maxOrder + 1 };
 
-        this.appModel.Properties.push(property);
+        this.model.Properties.push(property);
         this._reorderProperties();
 
         this.$timeout(() => {
-            this.$scope.$broadcast('onEditProperty' + this.appModel.Properties.length);
+            this.$scope.$broadcast('onEditProperty' + this.model.Properties.length);
             this._setSelectedEntitiesWidgetHeight()
         });
     }
@@ -214,12 +214,12 @@ export class CreateAppModelController {
             });
         }
 
-        this.appModel.Properties.splice(index, 1);
+        this.model.Properties.splice(index, 1);
         this._reorderProperties();
     }
 
     onPropertySwapClick(index, swappedIndex) {
-        const props = this.appModel.Properties;
+        const props = this.model.Properties;
 
         if (swappedIndex < 0 || swappedIndex >= props.length) return;
 
@@ -235,32 +235,32 @@ export class CreateAppModelController {
         this._reorderProperties();
     }
 
-    onSaveAppModelClick() {
+    onSaveModelClick() {
         this.form.validated = true;
-        this.form.validator(this.appModel);
+        this.form.validator(this.model);
 
         if (this.form.valid) {
-            this.appModel.ModelName = this.appModel.Settings.BaseName + this.appModel.Settings.Postfix;
+            this.model.ModelName = this.model.Settings.BaseName + this.model.Settings.Postfix;
 
-            this.running = 'save-appModel';
+            this.running = 'save-model';
             this.awaitAction = {
-                title: 'Creating AppModel',
-                subtitle: 'Just a moment for creating appModel...',
+                title: 'Creating Model',
+                subtitle: 'Just a moment for creating model...',
             };
 
             this.currentTabKey = this.$rootScope.currentTab?.key;
 
-            this.apiService.post('Studio', 'SaveAppModel', this.appModel).then((data) => {
-                if (!this.appModel.Id)
-                    this.notifyService.success('AppModel has been created successfully.');
+            this.apiService.post('Studio', 'SaveModel', this.model).then((data) => {
+                if (!this.model.Id)
+                    this.notifyService.success('Model has been created successfully.');
                 else
-                    this.notifyService.info('AppModel has been updated successfully.');
+                    this.notifyService.info('Model has been updated successfully.');
 
-                this.appModel = data;
+                this.model = data;
 
                 this.$scope.$emit('onUpdateCurrentTab', {
-                    id: this.appModel.Id,
-                    title: this.appModel.ModelName,
+                    id: this.model.Id,
+                    title: this.model.ModelName,
                     key: this.currentTabKey,
                 });
 
@@ -280,7 +280,7 @@ export class CreateAppModelController {
         }
     }
 
-    onDeleteAppModelClick() {
+    onDeleteModelClick() {
         let timerInterval;
         Swal.fire({
             title: 'Are you sure?',
@@ -304,15 +304,15 @@ export class CreateAppModelController {
             }
         }).then((result) => {
             if (result.isConfirmed) {
-                this.running = 'delete-appModel';
+                this.running = 'delete-model';
                 this.awaitAction = {
-                    title: 'Delete AppModel',
-                    subtitle: 'Just a moment for deleting App Model...',
+                    title: 'Delete Model',
+                    subtitle: 'Just a moment for deleting Model...',
                 };
 
-                this.apiService.post('Studio', 'DeleteAppModel', { Id: this.appModel.Id }).then((data) => {
+                this.apiService.post('Studio', 'DeleteModel', { Id: this.model.Id }).then((data) => {
                     if (data) {
-                        this.notifyService.info('AppModel has been deleted successfully.');
+                        this.notifyService.info('Model has been deleted successfully.');
                         this.$rootScope.refreshSidebarExplorerItems();
                         this.onCloseWindow();
                     }
@@ -343,7 +343,7 @@ export class CreateAppModelController {
     _setForm() {
         this.form = this.validationService.init({
             ModelName: {
-                id: `appModelBaseName_${this.appModel.Id ?? ''}`,
+                id: `modelBaseName_${this.model.Id ?? ''}`,
                 rule: (value) => {
                     if (/^[A-Za-z][A-Za-z0-9_]*$/.test(value) == false)
                         return 'Model name is not valid';
@@ -370,7 +370,7 @@ export class CreateAppModelController {
                 required: true,
             },
             'Settings.BaseName': {
-                id: `appModelBaseName${this.appModel.Id}`,
+                id: `modelBaseName${this.model.Id}`,
                 rule: (value) => {
                     if (/^[A-Za-z][A-Za-z0-9_]*$/.test(value) == false)
                         return 'Model base name is not valid';
@@ -382,7 +382,7 @@ export class CreateAppModelController {
         },
             true,
             this.$scope,
-            '$.appModel'
+            '$.model'
         );
 
         this.propertyForm = this.validationService.init({
@@ -397,8 +397,8 @@ export class CreateAppModelController {
             PropertyTypeId: {
                 rule: (value) => {
                     if (
-                        (this.property.PropertyType == 'appModel' ||
-                            this.property.PropertyType == 'listOfAppModel') &&
+                        (this.property.PropertyType == 'model' ||
+                            this.property.PropertyType == 'listOfModel') &&
                         !value
                     ) {
                         return 'Select a view model for property type';
@@ -410,7 +410,7 @@ export class CreateAppModelController {
     }
 
     _buildSelectedEntities() {
-        const selectedIds = this.appModel.Settings.SelectedEntities ?? [];
+        const selectedIds = this.model.Settings.SelectedEntities ?? [];
         this.selectedEntities = selectedIds.reduce((result, id) => {
             const entity = this.entities.find(e => e.Id === id);
             if (entity) {
@@ -418,7 +418,7 @@ export class CreateAppModelController {
 
                 const clone = GlobalHelper.clone(entity);
                 for (const column of clone.Columns ?? []) {
-                    const prop = this.appModel.Properties?.find(p => p.Settings?.ColumnId === column.Id);
+                    const prop = this.model.Properties?.find(p => p.Settings?.ColumnId === column.Id);
                     if (!!prop)
                         column.isSelected = true;
                     else
@@ -503,8 +503,8 @@ export class CreateAppModelController {
     }
 
     _setSelectedEntitiesWidgetHeight() {
-        const $left = $(`#selectedEntitiesLeftWidget_${this.appModel.Id ?? ''}`);
-        const $right = $(`#selectedEntitiesRightWidget_${this.appModel.Id ?? ''}>.app-model-card`);
+        const $left = $(`#selectedEntitiesLeftWidget_${this.model.Id ?? ''}`);
+        const $right = $(`#selectedEntitiesRightWidget_${this.model.Id ?? ''}>.model-card`);
 
         setTimeout(() => {
             const height = $right.outerHeight();
@@ -513,7 +513,7 @@ export class CreateAppModelController {
     }
 
     _reorderProperties() {
-        this.appModel.Properties.forEach((p, index) => {
+        this.model.Properties.forEach((p, index) => {
             p.ViewOrder = index;
         })
     }

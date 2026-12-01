@@ -75,8 +75,8 @@
     <Compile Include="Repository\Contracts\Action\IActionParamRepository.cs" />
     <Compile Include="Repository\Contracts\Action\IActionRepository.cs" />
     <Compile Include="Repository\Contracts\Action\IActionTypeRepository.cs" />
-    <Compile Include="Repository\Contracts\AppModel\IAppModelPropertyRepository.cs" />
-    <Compile Include="Repository\Contracts\AppModel\IAppModelRepository.cs" />
+    <Compile Include="Repository\Contracts\Model\IModelPropertyRepository.cs" />
+    <Compile Include="Repository\Contracts\Model\IModelRepository.cs" />
     <Compile Include="Repository\Contracts\Base\IGroupRepository.cs" />
     <Compile Include="Repository\Contracts\Library\ILibraryRepository.cs" />
     <Compile Include="Repository\Contracts\Library\ILibraryResourceRepository.cs" />
@@ -122,8 +122,8 @@
     <Compile Include="Repository\Entities\Tables\Action\ActionInfo.cs" />
     <Compile Include="Repository\Entities\Tables\Action\ActionParamInfo.cs" />
     <Compile Include="Repository\Entities\Tables\Action\ActionTypeInfo.cs" />
-    <Compile Include="Repository\Entities\Tables\AppModel\AppModelInfo.cs" />
-    <Compile Include="Repository\Entities\Tables\AppModel\AppModelPropertyInfo.cs" />
+    <Compile Include="Repository\Entities\Tables\Model\ModelInfo.cs" />
+    <Compile Include="Repository\Entities\Tables\Model\ModelPropertyInfo.cs" />
     <Compile Include="Repository\Entities\Tables\Dashboard\DashboardInfo.cs" />
     <Compile Include="Repository\Entities\Tables\Dashboard\DashboardPageInfo.cs" />
     <Compile Include="Repository\Entities\Tables\Dashboard\DashboardPageModuleInfo.cs" />
@@ -165,7 +165,7 @@
     <Compile Include="Repository\Entities\Views\Module\ModuleCustomLibraryView.cs" />
     <Compile Include="Repository\Entities\Views\Module\ModuleView.cs" />
     <Compile Include="Repository\Entities\Views\Service\ServiceView.cs" />
-    <Compile Include="Shared\Enums\AppModelType.cs" />
+    <Compile Include="Shared\Enums\ModelType.cs" />
     <Compile Include="Shared\Enums\DashboardPageType.cs" />
     <Compile Include="Shared\Enums\ModuleEventTriggerOn.cs" />
     <Compile Include="Shared\Enums\ModuleFieldDataStructure.cs" />
@@ -191,8 +191,8 @@
     <Compile Include="Studio\ApplicationService\ListItems\ActionListItem.cs" />
     <Compile Include="Studio\ApplicationService\ListItems\ActionParamListItem.cs" />
     <Compile Include="Studio\ApplicationService\ListItems\ActionTypeListItem.cs" />
-    <Compile Include="Studio\ApplicationService\ListItems\AppModelListItem.cs" />
-    <Compile Include="Studio\ApplicationService\ListItems\AppModelPropertyListItem.cs" />
+    <Compile Include="Studio\ApplicationService\ListItems\ModelListItem.cs" />
+    <Compile Include="Studio\ApplicationService\ListItems\ModelPropertyListItem.cs" />
     <Compile Include="Studio\ApplicationService\ListItems\EntityColumnListItem.cs" />
     <Compile Include="Studio\ApplicationService\ListItems\EntityListItem.cs" />
     <Compile Include="Studio\ApplicationService\ListItems\LibraryListItem.cs" />
@@ -242,7 +242,7 @@
     <Compile Include="Shared\Models\SortInfo.cs" />
     <Compile Include="Shared\Models\DbTableColumnInfo.cs" />
     <Compile Include="Studio\ApplicationService\Contracts\IActionService.cs" />
-    <Compile Include="Studio\ApplicationService\Contracts\IAppModelService.cs" />
+    <Compile Include="Studio\ApplicationService\Contracts\IModelService.cs" />
     <Compile Include="Studio\ApplicationService\Contracts\IBaseService.cs" />
     <Compile Include="Studio\ApplicationService\Contracts\IDefinedListService.cs" />
     <Compile Include="Studio\ApplicationService\Contracts\IEntityService.cs" />
@@ -254,8 +254,8 @@
     <Compile Include="Studio\ApplicationService\Models\UpdateModuleField.cs" />
     <Compile Include="Studio\ApplicationService\ViewModels\Action\ActionParamViewModel.cs" />
     <Compile Include="Studio\ApplicationService\ViewModels\Action\ActionViewModel.cs" />
-    <Compile Include="Studio\ApplicationService\ViewModels\AppModel\AppModelPropertyViewModel.cs" />
-    <Compile Include="Studio\ApplicationService\ViewModels\AppModel\AppModelViewModel.cs" />
+    <Compile Include="Studio\ApplicationService\ViewModels\Model\ModelPropertyViewModel.cs" />
+    <Compile Include="Studio\ApplicationService\ViewModels\Model\ModelViewModel.cs" />
     <Compile Include="Studio\ApplicationService\ViewModels\DefinedList\DefinedListItemViewModel.cs" />
     <Compile Include="Studio\ApplicationService\ViewModels\DefinedList\DefinedListViewModel.cs" />
     <Compile Include="Studio\ApplicationService\ViewModels\Base\ExplorerItemViewModel.cs" />

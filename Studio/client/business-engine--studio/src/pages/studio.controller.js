@@ -5,8 +5,8 @@ import selectScenarioTemplate from './create-scenario/1-scenarios/select-scenari
 import createScenarioTemplate from './create-scenario/1-scenarios/create-scenario.html';
 import entitiesTemplate from './create-scenario/3-entities/entities.html';
 import createEntityTemplate from './create-scenario/3-entities/create-entity.html';
-import appModelsTemplate from './create-scenario/4-app-models/app-models.html';
-import createAppModelTemplate from './create-scenario/4-app-models/create-app-model.html';
+import modelsTemplate from './create-scenario/4-models/models.html';
+import createModelTemplate from './create-scenario/4-models/create-model.html';
 import servicesTemplate from './create-scenario/5-services/services.html';
 import createServiceTemplate from './create-scenario/5-services/create-service.html';
 import createDashboardTemplate from './create-dashboard/create-dashboard.html';
@@ -385,15 +385,15 @@ export class StudioController {
                 result.icon = 'table';
                 result.content = createEntityTemplate;
                 break;
-            case 'app-models':
-                result.title = 'App Models';
+            case 'models':
+                result.title = 'Models';
                 result.icon = 'references';
-                result.content = appModelsTemplate;
+                result.content = modelsTemplate;
                 break;
-            case 'create-app-model':
-                result.title = 'New App Model';
+            case 'create-model':
+                result.title = 'New Model';
                 result.icon = 'table';
-                result.content = createAppModelTemplate;
+                result.content = createModelTemplate;
                 break;
             case 'services':
                 result.title = 'Services';

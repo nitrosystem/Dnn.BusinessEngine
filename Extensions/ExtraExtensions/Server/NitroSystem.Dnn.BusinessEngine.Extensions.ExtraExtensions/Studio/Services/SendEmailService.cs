@@ -22,7 +22,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Extensions.ExtraExtensions.Studio.Servi
             IUnitOfWork unitOfWork,
             ICacheService cacheService,
             ISql sql,
-            IAppModelService appModelService,
+            IModelService modelService,
             IProviderService providerService)
         {
             _unitOfWork = unitOfWork;

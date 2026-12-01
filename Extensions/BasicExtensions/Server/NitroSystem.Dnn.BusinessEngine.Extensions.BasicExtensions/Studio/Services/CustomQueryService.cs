@@ -18,18 +18,18 @@ namespace NitroSystem.Dnn.BusinessEngine.Extensions.BasicExtensions.Studio.Servi
         private readonly IUnitOfWork _unitOfWork;
         private readonly ICacheService _cacheService;
         private readonly ISql _sql;
-        private readonly IAppModelService _appModelService;
+        private readonly IModelService _modelService;
 
         public CustomQueryService(
             IUnitOfWork unitOfWork,
             ICacheService cacheService,
             ISql sql,
-            IAppModelService appModelService)
+            IModelService modelService)
         {
             _unitOfWork = unitOfWork;
             _cacheService = cacheService;
             _sql = sql;
-            _appModelService = appModelService;
+            _modelService = modelService;
         }
 
         public async Task<IExtensionServiceViewModel> GetService(Guid serviceId)
@@ -50,10 +50,10 @@ namespace NitroSystem.Dnn.BusinessEngine.Extensions.BasicExtensions.Studio.Servi
 
         public async Task<IDictionary<string, object>> GetDependencyList(Guid scenarioId)
         {
-            var appModels = await _appModelService.GetAppModelsListItemAsync(scenarioId, "ModelName");
+            var models = await _modelService.GetModelsListItemAsync(scenarioId, "ModelName");
             return new Dictionary<string, object>
             {
-                { "AppModels", appModels }
+                { "Models", models }
             };
         }
 

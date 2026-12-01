@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Core.Contracts;
-using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.AppModel;
+using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.Model;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.Module;
-using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Tables.AppModel;
+using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Tables.Model;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Tables.Module;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Shared.Models;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Studio.ApplicationService.Contracts;
@@ -24,13 +24,13 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Module
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IModuleVariableRepository _moduleVariableRepository;
-        private readonly IAppModelRepository _appModelRepository;
+        private readonly IModelRepository _modelRepository;
 
-        public ModuleVariableService(IUnitOfWork unitOfWork, IModuleVariableRepository moduleVariableRepository, IAppModelRepository appModelRepository)
+        public ModuleVariableService(IUnitOfWork unitOfWork, IModuleVariableRepository moduleVariableRepository, IModelRepository modelRepository)
         {
             _unitOfWork = unitOfWork;
             _moduleVariableRepository = moduleVariableRepository;
-            _appModelRepository = appModelRepository;
+            _modelRepository = modelRepository;
         }
 
         public async Task<IEnumerable<ModuleVariableViewModel>> GetVariablesViewModelAsync(Guid moduleId)
@@ -42,13 +42,13 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Module
         public async Task<IEnumerable<ModuleVariableListItem>> GetVariablesListItemAsync(Guid moduleId)
         {
             var variables = await _moduleVariableRepository.GetsAsync(moduleId, "VariableName");
-            var properties = await _appModelRepository.GetsAsModuleVariables(moduleId);
+            var properties = await _modelRepository.GetsAsModuleVariables(moduleId);
 
-            return HybridMapper.MapWithChildren<ModuleVariableInfo, ModuleVariableListItem, AppModelPropertyInfo, PropertyInfo>(
+            return HybridMapper.MapWithChildren<ModuleVariableInfo, ModuleVariableListItem, ModelPropertyInfo, PropertyInfo>(
                 parents: variables,
                 children: properties,
-                parentKeySelector: p => p.AppModelId,
-                childKeySelector: c => c.AppModelId,
+                parentKeySelector: p => p.ModelId,
+                childKeySelector: c => c.ModelId,
                 assignChildren: (parent, childs) => parent.Properties = childs
             );
         }

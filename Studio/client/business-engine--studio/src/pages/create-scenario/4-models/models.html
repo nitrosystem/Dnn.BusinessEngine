@@ -1,5 +1,5 @@
-<div ng-controller="appModelsController as $" class="app-models">
-    <b-content-widget data-title="App Models" data-icon="combine" data-module="$" data-module-type="appModels"
+<div ng-controller="modelsController as $" class="models">
+    <b-content-widget data-title="Models" data-icon="combine" data-module="$" data-module-type="models"
         data-subtitle="Scenario view models" data-await-action="$.awaitAction" data-sorting="true"
         data-sort-method="onSortingClick" extra-icon1="codicon codicon-chrome-restore" extra-icon1-title="Box Mode"
         extra-icon1-method="onBoxModeClick" extra-icon2="codicon codicon-table" extra-icon2-title="Table Mode"
@@ -43,9 +43,9 @@
                 </div>
                 <div class="col">
                     <button type="button" class="b-btn btn-text-icon btn-primary ms-auto"
-                        ng-click="$.onAddAppModelClick()" ng-disabled="$.running">
+                        ng-click="$.onAddModelClick()" ng-disabled="$.running">
                         <i class="codicon codicon-plus"></i>
-                        Add App Model
+                        Add Model
                     </button>
                 </div>
             </div>
@@ -54,23 +54,23 @@
         <!--Display Box-->
         <!------------------------------------>
         <div ng-if="!$.displayMode || $.displayMode=='box'">
-            <div class="app-models-box">
-                <div class="app-model-item" ng-repeat="appModel in $.appModels"
-                    ng-style="{'grid-row':'span ' + appModel.Properties.length}">
-                    <div class="app-model-title-wrapper">
+            <div class="models-box">
+                <div class="model-item" ng-repeat="model in $.models"
+                    ng-style="{'grid-row':'span ' + model.Properties.length}">
+                    <div class="model-title-wrapper">
                         <i class="codicon codicon-ungroup-by-ref-type"></i>
-                        <h5 class="app-model-title">{{appModel.ModelName}}</h5>
+                        <h5 class="model-title">{{model.ModelName}}</h5>
                         <div class="action-tools">
-                            <button type="button" ng-click="$.onEditAppModelClick(appModel.Id,appModel.ModelName)">
+                            <button type="button" ng-click="$.onEditModelClick(model.Id,model.ModelName)">
                                 <i class="codicon codicon-edit"></i>
                             </button>
-                            <button type="button" ng-click="$.onDeleteAppModelClick(appModel.Id,$index)">
+                            <button type="button" ng-click="$.onDeleteModelClick(model.Id,$index)">
                                 <i class="codicon codicon-trash"></i>
                             </button>
                         </div>
                     </div>
-                    <ul class="app-model-props">
-                        <li class="prop-item" ng-repeat="prop in appModel.Properties">
+                    <ul class="model-props">
+                        <li class="prop-item" ng-repeat="prop in model.Properties">
                             <div class="prop-title-wrapper">
                                 <h6 class="prop-title">
                                     {{prop.PropertyName}}
@@ -82,7 +82,7 @@
                     </ul>
                 </div>
             </div>
-            <ul ng-if="$.appModels.length" b-paging options="$.paging"></ul>
+            <ul ng-if="$.models.length" b-paging options="$.paging"></ul>
         </div>
         <!------------------------------------>
         <!--Display Table-->
@@ -96,19 +96,19 @@
                         <i class="codicon codicon-ellipsis"></i>
                     </div>
                 </div>
-                <div class="grid table-row" ng-repeat="appModel in $.appModels">
+                <div class="grid table-row" ng-repeat="model in $.models">
                     <div class="g-col-7">
-                        {{appModel.ModelName}}
+                        {{model.ModelName}}
                     </div>
                     <div class="g-col-3">
-                        {{appModel.ModelType}}
+                        {{model.ModelType}}
                     </div>
                     <div class="g-col-2">
                         <div class="b-multi-btns">
-                            <button type="button" ng-click="$.onEditAppModelClick(appModel.Id,appModel.ModelName)">
+                            <button type="button" ng-click="$.onEditModelClick(model.Id,model.ModelName)">
                                 <i class="codicon codicon-edit"></i>
                             </button>
-                            <button type="button" ng-click="$.onDeleteAppModelClick(appModel.Id,$index)">
+                            <button type="button" ng-click="$.onDeleteModelClick(model.Id,$index)">
                                 <i class="codicon codicon-trash"></i>
                             </button>
                         </div>
@@ -116,18 +116,18 @@
                 </div>
             </div>
             <div class="table-footer">
-                <ul ng-if="$.appModels.length" b-paging options="$.paging"></ul>
-                <div ng-if="!$.appModels.length" class="b-notify notify-info mb-4">
+                <ul ng-if="$.models.length" b-paging options="$.paging"></ul>
+                <div ng-if="!$.models.length" class="b-notify notify-info mb-4">
                     <i class="codicon codicon-info b-icon-2"></i>
                     <div class="text">
-                        <h4 class="label">No appModels.</h4>
+                        <h4 class="label">No models.</h4>
                         <span class="subtext">
                             Click
                             <button type="button" class="b-btn btn-text-icon btn-sm ms-2 me-2"
-                                ng-click="$.onAddAppModelClick()">
-                                Add AppModel
+                                ng-click="$.onAddModelClick()">
+                                Add Model
                             </button>
-                            for creating a new appModel.
+                            for creating a new model.
                         </span>
                     </div>
                 </div>

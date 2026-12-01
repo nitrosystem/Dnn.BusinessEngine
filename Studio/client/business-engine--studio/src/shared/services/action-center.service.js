@@ -7,6 +7,7 @@ export class ActionCenterService {
         this.timers = new Map(); // Timer map for cleanup
 
         $rootScope.$on('onListenToPushingServer', (e, args) => {
+            console.log(args);
             if (args.type === 'ActionCenter') {
                 this.updateTaskState(args);
             }

@@ -61,7 +61,19 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Engine.BuildModule
 
                 var response = await _engineRunner.RunAsync(_engine, request);
                 if (response.IsSuccess)
-                    await Engine_OnProgress("Module build has been successfully!.", 100);
+                {
+                    await _notifier.Publish(request.Module.ScenarioName,
+                    new
+                    {
+                        channel = request.Module.ScenarioName,
+                        type = "ActionCenter",
+                        taskId = $"{_moduleId}-BuildModule",
+                        icon = "codicon codicon-agent",
+                        message = $@"Build ""{request.Module.ModuleName}"" module has been successfully completed!",
+                        percent = 100,
+                        end = true
+                    });
+                }
                 else
                     throw response.Exception;
 

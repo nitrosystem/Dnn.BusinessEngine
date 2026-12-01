@@ -12,7 +12,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.ImportExport.Export
         {
             public const string ScenarioId = "ScenarioId";
             public const string EntityId = "EntityId";
-            public const string AppModelId = "AppModelId";
+            public const string ModelId = "ModelId";
             public const string ServiceId = "ServiceId";
             public const string ModuleId = "ModuleId";
             public const string FieldId = "FieldId";
@@ -25,7 +25,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.ImportExport.Export
         {
             ExportContextKeys.ScenarioId,
             ExportContextKeys.EntityId,
-            ExportContextKeys.AppModelId,
+            ExportContextKeys.ModelId,
             ExportContextKeys.ServiceId,
             ExportContextKeys.ModuleId,
             ExportContextKeys.FieldId,

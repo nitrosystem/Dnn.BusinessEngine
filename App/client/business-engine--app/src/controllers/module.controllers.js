@@ -71,7 +71,7 @@ export class ModuleController {
         //Parse Variables
         for (const variable of module.variables) {
             const key = variable.VariableName;
-            if (variable.VariableType === "AppModel") {
+            if (variable.VariableType === "Model") {
                 this.scope[key] = {};
                 for (const prop of variable.Properties) {
                     this.scope[key][prop.PropertyName] = module.data[key]
@@ -478,7 +478,7 @@ export class ModuleController {
                     if (variable && this.scope[key] !== newValue) {
                         if (
                             this.scope[key] &&
-                            variable.VariableType === "AppModel"
+                            variable.VariableType === "Model"
                         ) {
                             for (const prop of variable.Properties) {
                                 this.scope[key][prop.PropertyName] =

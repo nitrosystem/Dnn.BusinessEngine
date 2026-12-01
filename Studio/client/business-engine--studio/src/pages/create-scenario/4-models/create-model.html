@@ -1,4 +1,4 @@
-<div ng-controller="createAppModelController as $" class="create-app-model"
+<div ng-controller="createModelController as $" class="create-model"
     ng-class="{'was-validated':$.form.validated}">
     <!------------------------------------>
     <!--Sidebar-->
@@ -52,14 +52,14 @@
     <!------------------------------------>
     <!--Content Panel  -->
     <!------------------------------------>
-    <b-content-widget data-title="Create App Model" data-icon="output" data-module-type="create-app-model"
+    <b-content-widget data-title="Create Model" data-icon="output" data-module-type="create-model"
         data-subtitle="Design interactive scenario models" data-await-action="$.awaitAction" data-module="$"
         data-reload-method="onPageLoad" data-close-method="onCloseWindow">
-        <div class="app-model-design-board">
+        <div class="model-design-board">
             <!------------------------------------>
             <!--Left Side-->
             <!------------------------------------>
-            <div id="selectedEntitiesLeftWidget_{{$.appModel.Id}}"
+            <div id="selectedEntitiesLeftWidget_{{$.model.Id}}"
                 class="model-designer-left b-scrollbar b-splitter border-end">
                 <!------------------------------------>
                 <!--Selected Entities -->
@@ -101,17 +101,17 @@
             <!------------------------------------>
             <!--Right Side-->
             <!------------------------------------>
-            <div id="selectedEntitiesRightWidget_{{$.appModel.Id}}" class="model-designer-right">
-                <div class="app-model-card">
+            <div id="selectedEntitiesRightWidget_{{$.model.Id}}" class="model-designer-right">
+                <div class="model-card">
                     <!-- Header -->
                     <div class="model-card-header">
-                        <div class="dropdown app-model-type">
+                        <div class="dropdown model-type">
                             <a class="btn btn-secondary dropdown-toggle" href="#" role="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">
-                                <span ng-if="!$.appModel.ModelType">None</span>
-                                <span ng-if="$.appModel.ModelType===1">View Model</span>
-                                <span ng-if="$.appModel.ModelType===2">List Item</span>
-                                <span ng-if="$.appModel.ModelType===3">Info</span>
+                                <span ng-if="!$.model.ModelType">None</span>
+                                <span ng-if="$.model.ModelType===1">View Model</span>
+                                <span ng-if="$.model.ModelType===2">List Item</span>
+                                <span ng-if="$.model.ModelType===3">Info</span>
                             </a>
                             <ul class="dropdown-menu">
                                 <li>
@@ -137,23 +137,23 @@
                             </ul>
                         </div>
                         <div class="input-group">
-                            <input id="appModelBaseName_{{$.appModel.Id}}" class="model-name"
-                                ng-model="$.appModel.Settings.BaseName" placeholder="Enter model base name"
+                            <input id="modelBaseName_{{$.model.Id}}" class="model-name"
+                                ng-model="$.model.Settings.BaseName" placeholder="Enter model base name"
                                 ng-change="$.onModelBaseNameChange()" autocomplete="off" required />
-                            <input id="appModelPostfix_{{$.appModel.Id}}" class="model-type"
-                                ng-model="$.appModel.Settings.Postfix"
-                                ng-change="$.appModel.Settings.PostfixModified=true" placeholder="Enter postfix"
+                            <input id="modelPostfix_{{$.model.Id}}" class="model-type"
+                                ng-model="$.model.Settings.Postfix"
+                                ng-change="$.model.Settings.PostfixModified=true" placeholder="Enter postfix"
                                 autocomplete="off" />
                             <div class="model-name-validate"
-                                ng-if="$.appModel.Settings.BaseName && $.form.error.Settings.BaseName">
+                                ng-if="$.model.Settings.BaseName && $.form.error.Settings.BaseName">
                                 <button type="button" class="b-btn btn-action btn-lg"
                                     ng-click="$.onSetValidNameClick()">
                                     Set Valid Name
                                 </button>
                             </div>
                         </div>
-                        <div class="model-name-finalized" ng-if="$.appModel.Settings.BaseName">
-                            <span>Model Name : <b>{{$.appModel.ModelName}}</b></span>
+                        <div class="model-name-finalized" ng-if="$.model.Settings.BaseName">
+                            <span>Model Name : <b>{{$.model.ModelName}}</b></span>
                         </div>
                         <p class="model-name-invalid text-danger"
                             ng-if="$.form.error.ModelName || $.form.error.Settings.BaseName">
@@ -164,7 +164,7 @@
                     <hr class="card-header-splitter" />
                     <!-- Body -->
                     <div class="model-card-body">
-                        <div ng-if="!$.appModel.Properties.length" class="b-notify notify-small notify-info m-3 mb-0">
+                        <div ng-if="!$.model.Properties.length" class="b-notify notify-small notify-info m-3 mb-0">
                             <i class="codicon codicon-info b-icon-2"></i>
                             <div class="text">
                                 <h4 class="label">No properties.</h4>
@@ -172,7 +172,7 @@
                             </div>
                         </div>
                         <ul class="model-properties">
-                            <li class="prop-item" ng-repeat="property in $.appModel.Properties | orderBy : 'ViewOrder'">
+                            <li class="prop-item" ng-repeat="property in $.model.Properties | orderBy : 'ViewOrder'">
                                 <!-- Property Name -->
                                 <input ng-model="property.PropertyName" class="prop-name" placeholder="Property name"
                                     b-focus="onEditProperty{{$index+1}}" required />
@@ -193,7 +193,7 @@
                                         <i class="codicon codicon-arrow-up"></i>
                                     </button>
                                     <button type="button" ng-click="$.onPropertySwapClick($index,$index+1)"
-                                        ng-disabled="$.running || $index===$.appModel.Properties.length-1">
+                                        ng-disabled="$.running || $index===$.model.Properties.length-1">
                                         <i class="codicon codicon-arrow-down"></i>
                                     </button>
                                 </div>
@@ -201,30 +201,30 @@
                         </ul>
                         <p class="b-invalid msg-center" ng-if="$.form.error.Properties">{{$.form.error.Properties}}</p>
                         <button type="button" class="btn-add-prop" ng-click="$.onAddPropertyClick()"
-                            ng-class="{'shine2':!$.appModel.Properties.length}" ng-disabled="$.running">
+                            ng-class="{'shine2':!$.model.Properties.length}" ng-disabled="$.running">
                             <i class="codicon codicon-plus"></i>
                         </button>
                     </div>
                     <hr class="card-body-splitter" />
                     <!-- Footer -->
                     <div class="model-card-footer">
-                        <textarea ng-model="$.appModel.Description" class="model-desc"
+                        <textarea ng-model="$.model.Description" class="model-desc"
                             placeholder="Enter model description (optional)"></textarea>
                         <div class="footer-actions">
-                            <button type="button" class="b-btn btn-red-lite" ng-click="$.onDeleteAppModelClick()"
+                            <button type="button" class="b-btn btn-red-lite" ng-click="$.onDeleteModelClick()"
                                 ng-disabled="$.running">
                                 <i class="codicon codicon-trash"></i>
                             </button>
-                            <select ng-model="$.appModel.GroupId" class="model-group-name"
-                                ng-options="group.Id as group.GroupName for group in $.$rootScope.groups | filter:{GroupType:'AppModel'}"
+                            <select ng-model="$.model.GroupId" class="model-group-name"
+                                ng-options="group.Id as group.GroupName for group in $.$rootScope.groups | filter:{GroupType:'Model'}"
                                 chosen inherit-select-classes="true"
                                 placeholder-text-single="'Select a group(optional)'">
                                 <option value=""></option>
                             </select>
-                            <button type="button" class="b-btn btn-submit btn-lg" ng-click="$.onSaveAppModelClick()"
+                            <button type="button" class="b-btn btn-submit btn-lg" ng-click="$.onSaveModelClick()"
                                 ng-disabled="$.running">
                                 <i class="codicon codicon-save"></i>
-                                Save App Model
+                                Save Model
                             </button>
                         </div>
                     </div>

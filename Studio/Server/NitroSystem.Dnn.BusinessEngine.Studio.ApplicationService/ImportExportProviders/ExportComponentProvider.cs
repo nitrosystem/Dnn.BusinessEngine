@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using NitroSystem.Dnn.BusinessEngine.Core.ImportExport.Contracts;
 using NitroSystem.Dnn.BusinessEngine.Core.ImportExport.Export;
 using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Action;
-using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.AppModel;
+using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Model;
 using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Base;
 using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Dashboard;
 using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.DefinedList;
@@ -41,8 +41,8 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.ImportExportP
                 },
                 new ExportComponent
                 {
-                    Name = "AppModel",
-                    Service = _sp.GetRequiredService<AppModelService>(),
+                    Name = "Model",
+                    Service = _sp.GetRequiredService<ModelService>(),
                     Priority = 3
                 },
                 new ExportComponent

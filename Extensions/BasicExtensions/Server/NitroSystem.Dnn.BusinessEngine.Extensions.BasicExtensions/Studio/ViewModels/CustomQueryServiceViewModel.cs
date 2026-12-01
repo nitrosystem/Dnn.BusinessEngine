@@ -9,7 +9,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Extensions.BasicExtensions.Studio.ViewM
     {
         public Guid Id { get; set; }
         public Guid? ServiceId { get; set; }
-        public Guid? AppModelId { get; set; }
+        public Guid? ModelId { get; set; }
         public string StoredProcedureName { get; set; }
         public string Query { get; set; }
         public ResultType ResultType { get; set; }
