@@ -13,8 +13,6 @@ namespace NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Views.
         public Guid Id { get; set; }
         public Guid ScenarioId { get; set; }
         public Guid? ParentId { get; set; }
-        public int? SiteModuleId { get; set; }
-        public int? SitePageId { get; set; }
         public int ModuleType { get; set; }
         public int Wrapper { get; set; }
         public string ScenarioName { get; set; }

@@ -6,7 +6,6 @@ namespace NitroSystem.Dnn.BusinessEngine.Abstractions.App.ApplicationService.Dto
     public class ModuleDto 
     {
         public Guid Id { get; set; }
-        public int? SiteModuleId { get; set; }
         public string ModuleName { get; set; }
         public string ModuleTitle { get; set; }
         public int Version { get; set; }

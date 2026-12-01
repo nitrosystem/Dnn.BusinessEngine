@@ -12,7 +12,6 @@ namespace NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Tables
     {
         public Guid Id { get; set; }
         public Guid ModuleId { get; set; }
-        public int? SitePageId { get; set; }
         public int ResourceContentType { get; set; }
         public string ResourcePath { get; set; }
         public int LoadOrder { get; set; }

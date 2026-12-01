@@ -71,8 +71,6 @@ export class CreateModuleBasicOptionsController {
         this.form.validated = true;
         this.form.validator(this.module);
         if (this.form.valid) {
-            this.module.SiteModuleId = UrlHelper.getParameterByName('d') || this.module.SiteModuleId;
-
             this.running = 'save-module';
             this.awaitAction = {
                 title: 'Saving Module',

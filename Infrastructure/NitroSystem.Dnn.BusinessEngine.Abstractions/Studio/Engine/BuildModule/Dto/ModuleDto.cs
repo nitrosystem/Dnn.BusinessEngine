@@ -8,7 +8,6 @@ namespace NitroSystem.Dnn.BusinessEngine.Abstractions.Studio.Engine.BuildModule.
 	{
 		public Guid Id { get; set; }
 		public Guid? ParentId { get; set; }
-		public int? SitePageId { get; set; }
 		public string ScenarioName { get; set; }
 		public string ParentModuleName { get; set; }
 		public string ModuleName { get; set; }

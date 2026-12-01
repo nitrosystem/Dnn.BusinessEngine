@@ -9,7 +9,6 @@ namespace NitroSystem.Dnn.BusinessEngine.Abstractions.Studio.ApplicationService.
         public Guid ScenarioId { get; set; }
         public Guid ModuleId { get; set; }
         public int PortalId { get; set; }
-        public int? SiteModuleId { get; set; }
         public string ModuleName { get; set; }
         public string ModuleTitle { get; set; }
         public string Template { get; set; }

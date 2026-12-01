@@ -49,7 +49,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Engine.BuildModule.Middlewares
                 LoadOrder = ++count
             });
 
-            progress.Invoke($"Aggregate resources for  {request.Module.ModuleName} module", 95);
+            progress.Invoke($"Aggregate resources for {request.Module.ModuleName} module", 100);
 
             var result = new BuildModuleResponse();
             result.IsSuccess = true;

@@ -42,7 +42,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Abstractions.Studio.ApplicationService.
         Task<ModuleDto> GetDataForModuleBuildingAsync(Guid moduleId);
         Task BuildModuleAsync(Guid moduleId, int userId, string basePath);
         Task DeleteModuleResourcesAsync(Guid moduleId);
-        Task BulkInsertModuleOutputResourcesAsync(int? sitePageId, IEnumerable<ModuleResourceDto> resources);
+        Task BulkInsertModuleOutputResourcesAsync(IEnumerable<ModuleResourceDto> resources);
 
         #endregion
 

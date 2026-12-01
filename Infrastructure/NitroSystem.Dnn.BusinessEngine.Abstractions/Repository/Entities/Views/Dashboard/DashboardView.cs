@@ -14,7 +14,6 @@ namespace NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Entities.Views.
         public Guid ModuleId { get; set; }
         public Guid ScenarioId { get; set; }
         public int PortalId { get; set; }
-        public int? SiteModuleId { get; set; }
         public string AuthorizationViewDashboard { get; set; }
         public string ModuleName { get; set; }
         public string ModuleTitle { get; set; }

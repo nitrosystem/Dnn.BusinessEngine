@@ -107,7 +107,6 @@ namespace NitroSystem.Dnn.BusinessEngine.Repository.Module
                 "dbo.BusinessEngine_App_GetModuleLite", "Be_Modules_App_LiteData",
                 new
                 {
-                    SiteModuleId = siteModuleId,
                     ModuleId = id
                 });
         }

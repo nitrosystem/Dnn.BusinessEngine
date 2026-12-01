@@ -64,9 +64,8 @@ export class SelectScenarioController {
         window['wnSelectScenario'].hide();
 
         const page = UrlHelper.getParameterByName('m');
-        const sitePageId = UrlHelper.getParameterByName('d');
         const backUrl = UrlHelper.getParameterByName('ru');
-        this.$rootScope.afterCreatingScenario = { page, sitePageId, backUrl };
+        this.$rootScope.afterCreatingScenario = { page, backUrl };
 
         this.$rootScope.tabs = this.$rootScope.tabs || [];
         this.$scope.$emit('onGotoPage', { page: 'create-scenario' });

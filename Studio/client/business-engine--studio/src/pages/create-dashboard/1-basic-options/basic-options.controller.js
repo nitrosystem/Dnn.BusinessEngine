@@ -66,8 +66,6 @@ export class CreateDashboardBasicOptionsController {
         this.form.validated = true;
         this.form.validator(this.dashboard);
         if (this.form.valid) {
-            this.dashboard.SiteModuleId = UrlHelper.getParameterByName('d') || this.dashboard.SiteModuleId;
-
             this.running = 'save-dashboard';
             this.awaitAction = {
                 title: 'Saving Dashboard',

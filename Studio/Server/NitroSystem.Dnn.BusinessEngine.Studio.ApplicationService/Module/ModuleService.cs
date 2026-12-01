@@ -249,7 +249,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Module
             var response = await _buildModuleRunner.RunAsync(request);
             if (response.IsSuccess)
             {
-                await BulkInsertModuleOutputResourcesAsync(request.Module.SitePageId, response.FinalizedResources);
+                await BulkInsertModuleOutputResourcesAsync(response.FinalizedResources);
                 _cacheService.RemoveByPrefix("BE_Modules_");
             }
         }
@@ -259,11 +259,9 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Module
             await _moduleOutputResourceRepository.DeleteAsync(moduleId);
         }
 
-        public async Task BulkInsertModuleOutputResourcesAsync(int? sitePageId, IEnumerable<ModuleResourceDto> resources)
+        public async Task BulkInsertModuleOutputResourcesAsync(IEnumerable<ModuleResourceDto> resources)
         {
-            var outputResources = HybridMapper.MapCollection<ModuleResourceDto, ModuleOutputResourceInfo>(resources,
-                (src, dest) => dest.SitePageId = sitePageId);
-
+            var outputResources = HybridMapper.MapCollection<ModuleResourceDto, ModuleOutputResourceInfo>(resources);
             await _moduleOutputResourceRepository.BulkInsertAsync(outputResources);
         }
 
@@ -399,17 +397,17 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Module
                         var jtoken = JsonConvert.DeserializeObject<JToken>(item.ToString());
                         var moduleToken = jtoken["Module"].Value<JObject>();
                         var module = moduleToken.ToObject<ModuleInfo>();
-                        if (module.SiteModuleId.HasValue)
-                        {
-                            var portalId = context.Get<int>("CurrentPortalId");
-                            var userId = context.Get<int>("CurrentUserId");
-                            var newTabId = newPages[module.Id.ToString()].Value<int>();
-                            var moduleDefName = module.ModuleType == 0
-                                ? "BusinessEngine.Dashboard"
-                                : "BusinessEngine.Module";
+                        //if (module.SiteModuleId.HasValue)
+                        //{
+                        //    var portalId = context.Get<int>("CurrentPortalId");
+                        //    var userId = context.Get<int>("CurrentUserId");
+                        //    var newTabId = newPages[module.Id.ToString()].Value<int>();
+                        //    var moduleDefName = module.ModuleType == 0
+                        //        ? "BusinessEngine.Dashboard"
+                        //        : "BusinessEngine.Module";
 
-                            module.SiteModuleId = await AddModuleToSitePage(portalId, userId, newTabId, moduleDefName, module.ModuleTitle);
-                        }
+                        //    module.SiteModuleId = await AddModuleToSitePage(portalId, userId, newTabId, moduleDefName, module.ModuleTitle);
+                        //}
 
                         await SaveModuleAsync(module);
 
@@ -433,14 +431,14 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Module
 
                     context.TryGet<Guid?>("ModuleId", out var moduleId);
                     context.TryGet<Guid?>("ParentId", out var parentId);
-                    context.TryGet<int?>("SiteModuleId", out var siteModuleId);
+                    //context.TryGet<int?>("SiteModuleId", out var siteModuleId);
                     context.TryGet<bool?>("DeleteModuleBeforeImport", out var deleteModule);
 
                     newModule.ScenarioId = scenarioId;
                     newModule.ModuleName = moduleName;
                     newModule.ModuleTitle = moduleTitle;
                     newModule.ParentId = parentId;
-                    newModule.SiteModuleId = siteModuleId;
+                    //newModule.SiteModuleId = siteModuleId;
 
                     var id = await SaveModuleAsync(newModule, moduleId, deleteModule);
 

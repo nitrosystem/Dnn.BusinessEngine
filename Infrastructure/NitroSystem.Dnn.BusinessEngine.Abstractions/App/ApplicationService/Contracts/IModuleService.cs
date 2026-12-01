@@ -12,6 +12,6 @@ namespace NitroSystem.Dnn.BusinessEngine.Abstractions.App.ApplicationService.Con
         Task<string> GetModuleNameAsync(Guid moduleId);
         Task<string> GetScenarioNameAsync(Guid moduleId);
         ModuleLiteDto GetModuleLiteData(int? siteModuleId, Guid? moduleId = null);
-        IReadOnlyList<ModuleOutputResourceDto> GetModuleOutputResources(int sitePageId,string moduleIds);
+        IReadOnlyList<ModuleOutputResourceDto> GetModuleOutputResources(int sitePageId, string moduleIds);
     }
 }
