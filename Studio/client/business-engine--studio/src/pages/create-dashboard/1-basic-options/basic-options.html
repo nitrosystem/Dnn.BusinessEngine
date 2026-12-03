@@ -27,6 +27,13 @@
                         <span><i class="codicon codicon-bookmark"></i></span>
                     </div>
                 </div>
+                <div class="b-field">
+                    <label class="form-label d-block">Is SSR</label>
+                    <label class="b-switch">
+                        <input type="checkbox" ng-model="$.dashboard.IsSSR">
+                        <span class="slider"></span>
+                    </label>
+                </div>
             </div>
             <!------------------------------------>
             <!--Dashboard Name Options-->
@@ -64,6 +71,11 @@
         <!------------------------------------>
         <div class="d-flex mb-1">
             <div class="d-flex justify-content-start">
+                <!-- Remove Button -->
+                <button type="button" class="b-btn btn-red-lite me-2" ng-click="$.onDeleteDashboardClick()"
+                    ng-disabled="!$.dashboard.Id || $.running">
+                    <i class="codicon codicon-trash"></i>
+                </button>
                 <!-- Previous Button -->
                 <button type="button" class="b-btn me-2" ng-disabled="true">
                     <i class="codicon codicon-arrow-left"></i>

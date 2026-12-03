@@ -9,7 +9,7 @@
             <div class="col-6 b-splitter border-end pe-5">
                 <div class="b-field">
                     <label class="form-label">Module Type</label>
-                    <div class=" b-input-group">
+                    <div class=" b-input-group mb-3">
                         <select id="drpModuleType" ng-model="$.module.ModuleType" class="b-input form-select" chosen
                             inherit-select-classes="true" placeholder-text-single="'Select module type'"
                             ng-disabled="$.running" required>
@@ -19,23 +19,31 @@
                         </select>
                         <span><i class="codicon codicon-symbol-misc"></i></span>
                     </div>
-                </div>
-                <div ng-if="$.fieldTypeExists===false" class="b-notify notify-info" ng-class="{'shine2':$.activeShine}">
-                    <i class="codicon codicon-warning b-icon-2"></i>
-                    <div class="text">
-                        <h4 class="label d-flex">
-                            Field type not found!!
-                            <i class="codicon codicon-milestone shine2 ms-auto"></i>
-                        </h4>
-                        <span class="subtext">
-                            To continue and build the module, you first need to install the extension.
-                            <button type="button" class="b-btn btn-primary btn-text-icon mt-2"
-                                ng-click="$.onGotoExtensionClick()">
-                                <i class="codicon codicon-extensions shine2"></i>
-                                Goto Extensions Page
-                            </button>
-                        </span>
+                    <div ng-if="$.fieldTypeExists===false" class="b-notify notify-info"
+                        ng-class="{'shine2':$.activeShine}">
+                        <i class="codicon codicon-warning b-icon-2"></i>
+                        <div class="text">
+                            <h4 class="label d-flex">
+                                Field type not found!!
+                                <i class="codicon codicon-milestone shine2 ms-auto"></i>
+                            </h4>
+                            <span class="subtext">
+                                To continue and build the module, you first need to install the extension.
+                                <button type="button" class="b-btn btn-primary btn-text-icon mt-2"
+                                    ng-click="$.onGotoExtensionClick()">
+                                    <i class="codicon codicon-extensions shine2"></i>
+                                    Goto Extensions Page
+                                </button>
+                            </span>
+                        </div>
                     </div>
+                </div>
+                <div class="b-field">
+                    <label class="form-label d-block">Is SSR</label>
+                    <label class="b-switch">
+                        <input type="checkbox" ng-model="$.module.IsSSR">
+                        <span class="slider"></span>
+                    </label>
                 </div>
             </div>
             <!------------------------------------>
@@ -74,6 +82,11 @@
         <!------------------------------------>
         <div class="d-flex mb-1">
             <div class="justify-content-start">
+                <!-- Remove Button -->
+                <button type="button" class="b-btn btn-red-lite me-2" ng-click="$.onDeleteModuleClick()"
+                    ng-disabled="!$.module.Id || $.running">
+                    <i class="codicon codicon-trash"></i>
+                </button>
                 <!-- Previous Button -->
                 <button type="button" class="b-btn me-2" ng-click="$.onPreviousStepClick()" ng-disabled="$.running">
                     <i class="codicon codicon-arrow-left"></i>

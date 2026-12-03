@@ -43,7 +43,8 @@ export class CreateModuleBasicOptionsController {
 
         this.apiService.get('Module', 'GetModuleBasicOptions', { moduleId: id }).then((data) => {
             this.module = data.Module ?? {
-                ScenarioId: this.baseOptions.scenarioId
+                ScenarioId: this.baseOptions.scenarioId,
+                Wrapper: 0
             };
             this.fieldTypeExists = data.FieldTypeExists;
 

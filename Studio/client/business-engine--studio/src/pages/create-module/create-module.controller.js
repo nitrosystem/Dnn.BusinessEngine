@@ -51,12 +51,10 @@ export class CreateModuleController {
     }
 
     onFocusModule() {
-        let moduleId = UrlHelper.getParameterByName('id');
-
         this.$rootScope.explorerExpandedItems.push(...['modules', 'create-module']);
-        if (moduleId) this.$rootScope.explorerExpandedItems.push(moduleId);
-
-        this.$rootScope.explorerCurrentItem = !moduleId ? 'create-module' : moduleId;
+        this.$rootScope.explorerCurrentItem = !this.module || !this.module.Id
+            ? 'create-module'
+            : this.module.Id;
     }
 
     onStepClick(step) {
@@ -73,10 +71,11 @@ export class CreateModuleController {
         const raise = (step) => {
             if (this.step === step) {
                 this.$scope.createModuleValidatedStep.push(this.step);
+                this.$scope.$broadcast('onCreateModule_ChangedActiveStep' + this.step);
                 this._setStepUrl();
             }
         }
-        
+
         if (this.step < step) {
             const defer = this.$q.defer();
             this.$scope.$broadcast('onCreateModuleValidateStep' + this.step, defer);

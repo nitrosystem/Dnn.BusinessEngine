@@ -100,6 +100,7 @@
     <Compile Include="Repository\Contracts\Module\IModuleFieldTypeTemplateRepository.cs" />
     <Compile Include="Repository\Contracts\Module\IModuleFieldTypeThemeRepository.cs" />
     <Compile Include="Repository\Contracts\Module\IModuleOutputResourceRepository.cs" />
+    <Compile Include="Repository\Contracts\Module\ISiteModuleRepository.cs" />
     <Compile Include="Repository\Contracts\Module\IModuleRepository.cs" />
     <Compile Include="Repository\Contracts\Module\IModuleVariableRepository.cs" />
     <Compile Include="Repository\Contracts\Extension\IProviderRepository.cs" />
@@ -146,6 +147,7 @@
     <Compile Include="Repository\Entities\Tables\Module\ModuleFieldTypeLibraryInfo.cs" />
     <Compile Include="Repository\Entities\Tables\Module\ModuleFieldTypeTemplateInfo.cs" />
     <Compile Include="Repository\Entities\Tables\Module\ModuleFieldTypeThemeInfo.cs" />
+    <Compile Include="Repository\Entities\Tables\Module\SiteModuleInfo.cs" />
     <Compile Include="Repository\Entities\Tables\Module\ModuleInfo.cs" />
     <Compile Include="Repository\Entities\Tables\Module\ModuleOutputResourceInfo.cs" />
     <Compile Include="Repository\Entities\Tables\Module\ModuleVariableInfo.cs" />

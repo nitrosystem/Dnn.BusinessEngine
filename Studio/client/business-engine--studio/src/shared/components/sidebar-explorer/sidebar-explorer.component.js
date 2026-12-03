@@ -172,10 +172,6 @@ class SidebarExplorerController {
 
         const mode = UrlHelper.getParameterByName('m');
         const id = UrlHelper.getParameterByName('id');
-        const hasValidId = id != null && !isNaN(id);
-
-        this.newModule = mode === 'create-module' && hasValidId;
-        this.newDashboard = mode === 'create-dashboard' && hasValidId;
     }
 
     _refreshExplorerItems() {

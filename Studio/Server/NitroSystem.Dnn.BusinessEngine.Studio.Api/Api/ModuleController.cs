@@ -234,7 +234,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
             try
             {
                 var module = moduleId.HasValue
-                    ? await this._moduleService.GetModuleViewModelAsync(moduleId.Value, string.Empty)
+                    ? await this._moduleService.GetModuleViewModelAsync(moduleId.Value)
                     : null;
                 var fieldTypeExists = module != null ||
                     await _moduleFieldService.HasFieldTypeAsync();
@@ -247,19 +247,19 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
             }
         }
 
-        //[HttpGet]
-        //public async Task<HttpResponseMessage> IsValidModuleName(Guid scenarioId, string moduleName)
-        //{
-        //    try
-        //    {
-        //        //var result = await _moduleService.IsValidModuleNameAsync(scenarioId, moduleName);
-        //        return Request.CreateResponse(HttpStatusCode.OK, result);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
-        //    }
-        //}
+        [HttpGet]
+        public async Task<HttpResponseMessage> IsValidModuleName(Guid scenarioId, string moduleName)
+        {
+            try
+            {
+                //var result = await _moduleService.IsValidModuleNameAsync(scenarioId, moduleName);
+                return Request.CreateResponse(HttpStatusCode.OK, true);
+            }
+            catch (Exception ex)
+            {
+                return Request.CreateResponse(HttpStatusCode.InternalServerError, ex.Message);
+            }
+        }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -268,7 +268,6 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
             try
             {
                 Guid moduleId = await _moduleService.CreateModuleAsync(module, UserInfo.UserID, _basePath);
-
                 return Request.CreateResponse(HttpStatusCode.OK, moduleId);
             }
             catch (Exception ex)
@@ -301,7 +300,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.Api
         {
             try
             {
-                var module = await _moduleService.GetModuleViewModelAsync(moduleId, string.Empty);
+                var module = await _moduleService.GetModuleViewModelAsync(moduleId);
                 var parentId = module.ParentId.HasValue
                     ? await _moduleService.GetTemplateIdAsync(module.ParentId.Value)
                     : null;

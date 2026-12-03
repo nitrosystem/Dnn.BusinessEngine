@@ -1,13 +1,16 @@
-﻿using System;
-using System.Threading.Tasks;
-using System.Collections.Generic;
+﻿using Newtonsoft.Json;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.ORM.Contracts;
 using NitroSystem.Dnn.BusinessEngine.Core.DiagnosticCenter.Contracts;
 using NitroSystem.Dnn.BusinessEngine.Core.DiagnosticCenter.Models;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
+using System.Threading.Tasks;
 
 namespace NitroSystem.Dnn.BusinessEngine.Core.DiagnosticCenter
 {
-    class DiagnosticStore : IDiagnosticStore
+    public class DiagnosticStore : IDiagnosticStore
     {
         private readonly ISql _sql;
 
@@ -23,15 +26,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Core.DiagnosticCenter
 
         public async Task Save(DiagnosticEntry entry)
         {
-            await Task.Yield();
-            //var id = Guid.NewGuid();
-            //var json = JsonConvert.SerializeObject(entry);
-            //var cmd = new SqlCommand(
-            //    $@"INSERT INTO dbo.BusinessEngine_DiagnosticEntries VALUES(@Id'{id}','{entry.Context.EntryId}',N'{json.Replace("'", "''")}',GETDATE())",
-            //    _connection
-            //);
-
-            //await cmd.ExecuteNonQueryAsync();
+            // save in BusinessEngine_DiagnosticEntries table in db 
         }
     }
 }

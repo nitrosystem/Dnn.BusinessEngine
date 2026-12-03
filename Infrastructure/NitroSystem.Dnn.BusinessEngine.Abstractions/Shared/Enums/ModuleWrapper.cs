@@ -3,6 +3,6 @@
     public enum ModuleWrapper
     {
         DnnPage = 0,
-        Dashboard = 2
+        Dashboard = 1
     }
 }

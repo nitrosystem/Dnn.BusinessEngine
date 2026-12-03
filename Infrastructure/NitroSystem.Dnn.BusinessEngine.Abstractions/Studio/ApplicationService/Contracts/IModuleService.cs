@@ -15,6 +15,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Abstractions.Studio.ApplicationService.
         Task<string> GetModulePathAsync(Guid scenarioId, Guid moduleId, Guid? parentModuleId, string moduleName, string basePath);
         string GetModulePath(string scenarioName, string parentModuleName, string moduleName, string basePath);
         Task<List<ModuleEventTypeListItem>> GetModuleEventTypesListItem(string fieldType = null);
+        Task<ModuleViewModel> GetModuleViewModelAsync(Guid moduleId);
         Task<ModuleViewModel> GetModuleViewModelAsync(Guid moduleId, string basePath);
         Task<IEnumerable<ModuleViewModel>> GetModulesViewModelAsync(Guid scenarioId);
         Task<IEnumerable<Guid>> GetModulesIdsAsync(Guid scenarioId);

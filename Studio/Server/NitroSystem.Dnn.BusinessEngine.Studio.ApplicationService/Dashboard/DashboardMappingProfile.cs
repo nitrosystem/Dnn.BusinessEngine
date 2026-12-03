@@ -60,7 +60,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Dashboard
                 (src, dest) => dest.Wrapper = (ModuleWrapper)src.Wrapper);
 
             HybridMapper.AfterMap<DashboardPageModuleViewModel, ModuleInfo>(
-                (src, dest) => dest.Wrapper = (int)ModuleWrapper.Dashboard);
+                (src, dest) => dest.Wrapper = (int)src.Wrapper);
 
             HybridMapper.AfterMap<DashboardPageModuleViewModel, ModuleInfo>(
                 (src, dest) => dest.ModuleType = (int)src.ModuleType);

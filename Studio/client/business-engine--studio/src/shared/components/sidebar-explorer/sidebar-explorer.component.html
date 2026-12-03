@@ -124,8 +124,7 @@
                     <!------------------------------------>
                     <li class="exp-item" id="{{item.ItemId}}"
                         ng-repeat="item in $.models | orderBy:'Title' | filter:{Title: searchItem} | filter:{GroupId:null}">
-                        <a class="exp-label"
-                            ng-click="$.onItemClick($event,'create-model',null,item.ItemId,item.Title)"
+                        <a class="exp-label" ng-click="$.onItemClick($event,'create-model',null,item.ItemId,item.Title)"
                             ng-class="{'active':$.$rootScope.explorerCurrentItem===item.ItemId}"
                             jqyoui-draggable="{animate:true,onDrag:'$.onDrag()',onStop:'$.onStopDrag($index)'}"
                             jqyoui-options="{revert: 'invalid'}" data-drag="true" data-item="{{item.ItemId}}"
@@ -195,11 +194,18 @@
                     <i class="codicon codicon-layout-sidebar-left"></i> Dashboards
                 </a>
                 <span class="hover-wrapper">
+                    <i class="codicon codicon-plus" ng-click="$.onItemClick($event,'create-dashboard')"></i>
                     <i class="codicon codicon-collapse-all" data-bs-toggle="collapse"
                         data-bs-target="#expDashboardItems"></i>
                 </span>
                 <ul class="exp-sub-items collapse" id="expDashboardItems"
                     ng-class="{'show': $.isExpanded('dashboards')}">
+                    <li class="exp-item">
+                        <a class="exp-label" ng-class="{'active':$.$rootScope.explorerCurrentItem==='create-dashboard'}"
+                            ng-click="$.onItemClick($event,'create-dashboard')">
+                            <i class="codicon codicon-empty-window"></i> New Dashboard
+                        </a>
+                    </li>
                     <!------------------------------------>
                     <!--New Dashboard-->
                     <!------------------------------------>
@@ -228,13 +234,16 @@
                     <i class="codicon codicon-package"></i> Modules
                 </a>
                 <span class="hover-wrapper">
+                    <i class="codicon codicon-plus" ng-click="$.onItemClick($event,'create-module')"></i>
                     <i class="codicon codicon-collapse-all" data-bs-toggle="collapse"
                         data-bs-target="#expModuleItems"></i>
                 </span>
+
                 <ul class="exp-sub-items collapse" id="expModuleItems"
                     ng-class="{'show':$.searchItem || $.isExpanded('modules')}">
-                    <li class="exp-item" ng-if="$.newModule">
-                        <a class="exp-label active">
+                    <li class="exp-item">
+                        <a class="exp-label" ng-class="{'active':$.$rootScope.explorerCurrentItem==='create-module'}"
+                            ng-click="$.onItemClick($event,'create-module')">
                             <i class="codicon codicon-empty-window"></i> New Module
                         </a>
                     </li>

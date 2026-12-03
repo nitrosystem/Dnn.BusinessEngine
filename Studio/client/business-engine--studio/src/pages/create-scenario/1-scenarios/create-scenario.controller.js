@@ -287,8 +287,8 @@ export class CreateScenarioController {
             this.pages = data.Pages;
             this.exportedData = {
                 // scenario: scenario,
-                modules: modules.filter(m => m.Module.SiteModuleId)
-                                .map(m=>m.Module)
+                modules: modules//.filter(m => m.Module.SiteModuleId)
+                    .map(m => m.Module)
             }
 
             delete this.awaitAction;

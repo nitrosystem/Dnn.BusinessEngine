@@ -40,7 +40,8 @@ export class CreateDashboardBasicOptionsController {
 
         this.apiService.get('Module', 'GetDashboardBasicOptions', { moduleId: id }).then((data) => {
             this.dashboard = data.Dashboard ?? {
-                ScenarioId: this.baseOptions.scenarioId
+                ScenarioId: this.baseOptions.scenarioId,
+                Wrapper: 1
             };
 
             this._setForm();

@@ -23,7 +23,7 @@ export class CreateDashboardController {
         $scope.$on('onCreateDashboardChangeStep', (e, args) => {
             this._gotoStep(args.step);
         });
-        
+
 
         this.onPageLoad();
     }
@@ -32,7 +32,7 @@ export class CreateDashboardController {
 
     onPageLoad() {
         const id = UrlHelper.getParameterByName('id');
-        this.dashboard = { Id: id };
+        this.dashboard = { ModuleId: id };
 
         let step = parseInt(UrlHelper.getParameterByName('st') || '1');
         this.$rootScope.createDashboardValidatedStep = [step];
@@ -42,12 +42,10 @@ export class CreateDashboardController {
     }
 
     onFocusModule() {
-        let moduleId = UrlHelper.getParameterByName('id');
-
-        this.$rootScope.explorerExpandedItems.push(...['dashboards']);
-        if (moduleId) this.$rootScope.explorerExpandedItems.push(moduleId);
-
-        if (moduleId) this.$rootScope.explorerCurrentItem = moduleId;
+        this.$rootScope.explorerExpandedItems.push(...['dashboards', 'create-dashboard']);
+        this.$rootScope.explorerCurrentItem = !this.dashboard || !this.dashboard.ModuleId
+            ? 'create-dashboard'
+            : this.dashboard.ModuleId;
     }
 
     onStepClick(step) {
@@ -67,7 +65,7 @@ export class CreateDashboardController {
                 this._setStepUrl();
             }
         }
-        
+
         if (this.step < step) {
             const defer = this.$q.defer();
             this.$scope.$broadcast('onCreateDashboardValidateStep' + this.step, defer);

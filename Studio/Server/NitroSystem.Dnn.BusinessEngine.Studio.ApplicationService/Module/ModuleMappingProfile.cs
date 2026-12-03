@@ -24,7 +24,7 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Module
                 (src, dest) => dest.ModuleType = (ModuleType)src.ModuleType);
 
             HybridMapper.AfterMap<ModuleInfo, ModuleViewModel>(
-                (src, dest) => dest.Wrapper = (ModuleWrapper)src.ModuleType);
+                (src, dest) => dest.Wrapper = (ModuleWrapper)src.Wrapper);
 
             HybridMapper.AfterMap<ModuleView, ModuleViewModel>(
                 (src, dest) => dest.ModuleType = (ModuleType)src.ModuleType);

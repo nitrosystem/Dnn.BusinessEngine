@@ -1,4 +1,8 @@
-﻿using Newtonsoft.Json;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Core.Contracts;
 using NitroSystem.Dnn.BusinessEngine.Abstractions.Repository.Contracts.Module;
@@ -18,15 +22,10 @@ using NitroSystem.Dnn.BusinessEngine.Core.ImportExport.Contracts;
 using NitroSystem.Dnn.BusinessEngine.Core.ImportExport.Enums;
 using NitroSystem.Dnn.BusinessEngine.Core.ImportExport.Export;
 using NitroSystem.Dnn.BusinessEngine.Core.ImportExport.Import;
-using NitroSystem.Dnn.BusinessEngine.Core.UnitOfWork;
 using NitroSystem.Dnn.BusinessEngine.Shared.Helpers;
 using NitroSystem.Dnn.BusinessEngine.Shared.Mapper;
 using NitroSystem.Dnn.BusinessEngine.Shared.Utils;
 using NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.BackgroundJobs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Module
 {
@@ -70,6 +69,12 @@ namespace NitroSystem.Dnn.BusinessEngine.Studio.ApplicationService.Module
         public async Task<string> GetModuleNameAsync(Guid moduleId)
         {
             return await _moduleRepository.GetModuleNameAsync(moduleId);
+        }
+
+        public async Task<ModuleViewModel> GetModuleViewModelAsync(Guid moduleId)
+        {
+            var module = await _moduleRepository.GetAsync(moduleId);
+            return await HybridMapper.MapAsync<ModuleInfo, ModuleViewModel>(module);
         }
 
         public async Task<ModuleViewModel> GetModuleViewModelAsync(Guid moduleId, string basePath = "")

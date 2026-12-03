@@ -63,7 +63,7 @@ export class CreateModuleModuleBuilderController {
             defer.resolve(true);
         });
 
-        $scope.$on('onCreateModuleGotoStep5', (e, task, args) => {
+        $scope.$on('onCreateModule_ChangedActiveStep5', (e, task, args) => {
             this.onFocusModule();
         });
 
